@@ -48,10 +48,6 @@ and the web target.
 The iOS app can only be built on macOS with Xcode: open `iosApp/iosApp.xcodeproj`. The web app is served locally by
 `./gradlew :app:wasmJsBrowserDevelopmentRun`.
 
-## Contributing
-
-Branch from `main`, make the change, and open a pull request. CI must be green before it is merged.
-
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
