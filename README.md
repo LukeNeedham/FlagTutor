@@ -48,6 +48,10 @@ and the web target.
 The iOS app can only be built on macOS with Xcode: open `iosApp/iosApp.xcodeproj`. The web app is served locally by
 `./gradlew :app:wasmJsBrowserDevelopmentRun`.
 
+## Wishlist
+
+What is wanted next is in the [wishlist](https://github.com/LukeNeedham/FlagTutor/tree/main/wishlist), one Markdown file per idea.
+
 ## License
 
 All rights reserved. See [LICENSE](LICENSE).
