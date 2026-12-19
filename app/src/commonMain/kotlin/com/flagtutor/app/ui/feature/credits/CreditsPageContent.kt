@@ -46,11 +46,11 @@ internal fun CreditsPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -63,7 +63,7 @@ internal fun CreditsPageContent(
             Text(
                 text = "Country maps",
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
-                color = AppTheme.current.text,
+                color = AppTheme.current.colors.text,
             )
             Text(
                 text = "Each country's map image is sourced from its Wikipedia article and hosted on " +
@@ -71,14 +71,14 @@ internal fun CreditsPageContent(
                     "licensed under Creative Commons Attribution-ShareAlike or the GNU Free " +
                     "Documentation License.",
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.textSecondary,
+                color = AppTheme.current.colors.textSecondary,
             )
             Text(
                 text = "For the author and full license of a specific map, open that country's " +
                     "Wikipedia page (available from its flag screen) and view the image's file " +
                     "description page.",
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.textSecondary,
+                color = AppTheme.current.colors.textSecondary,
             )
             TextButton(onClick = { onLinkClick(COMMONS_LICENSING_URL) }) {
                 Text(

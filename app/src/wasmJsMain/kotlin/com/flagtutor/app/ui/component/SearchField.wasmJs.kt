@@ -52,9 +52,9 @@ actual fun SearchField(
     modifier: Modifier,
 ) {
     val density = LocalDensity.current.density
-    val textColor = AppTheme.current.text.toCss()
-    val placeholderColor = AppTheme.current.textSecondary.toCss()
-    val caretColor = AppTheme.current.accent.toCss()
+    val textColor = AppTheme.current.colors.text.toCss()
+    val placeholderColor = AppTheme.current.colors.textSecondary.toCss()
+    val caretColor = AppTheme.current.colors.accent.toCss()
     val currentOnValueChange by rememberUpdatedState(onValueChange)
     var bounds by remember { mutableStateOf<Rect?>(null) }
     var clearButtonBounds by remember { mutableStateOf<Rect?>(null) }
@@ -140,7 +140,7 @@ actual fun SearchField(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
-            .border(1.dp, AppTheme.current.divider, RoundedCornerShape(24.dp))
+            .border(1.dp, AppTheme.current.colors.divider, RoundedCornerShape(24.dp))
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -148,7 +148,7 @@ actual fun SearchField(
         Icon(
             imageVector = Icons.Filled.Search,
             contentDescription = null,
-            tint = AppTheme.current.textSecondary,
+            tint = AppTheme.current.colors.textSecondary,
         )
         Box(
             modifier = Modifier
@@ -166,7 +166,7 @@ actual fun SearchField(
                 Icon(
                     imageVector = Icons.Filled.Close,
                     contentDescription = "Clear search",
-                    tint = AppTheme.current.textSecondary,
+                    tint = AppTheme.current.colors.textSecondary,
                 )
             }
         }

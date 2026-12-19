@@ -44,7 +44,7 @@ internal fun HomePageContent(
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.current.background,
+        color = AppTheme.current.colors.background,
     ) {
         Column(
             modifier = Modifier
@@ -64,14 +64,14 @@ internal fun HomePageContent(
                 Text(
                     text = title,
                     style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
-                    color = AppTheme.current.text,
+                    color = AppTheme.current.colors.text,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = subtitle,
                     style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                    color = AppTheme.current.textSecondary,
+                    color = AppTheme.current.colors.textSecondary,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -81,8 +81,8 @@ internal fun HomePageContent(
                 modifier = Modifier.fillMaxWidth().height(56.dp),
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = AppTheme.current.action,
-                    contentColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.action,
+                    contentColor = AppTheme.current.colors.background,
                 ),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
             ) {
@@ -97,7 +97,7 @@ internal fun HomePageContent(
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.action),
+                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
             ) {
                 Icon(imageVector = Icons.Filled.Settings, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -110,7 +110,7 @@ internal fun HomePageContent(
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.action),
+                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
             ) {
                 Icon(imageVector = Icons.Filled.Info, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
@@ -124,7 +124,7 @@ internal fun HomePageContent(
                         .fillMaxWidth()
                         .height(48.dp),
                     shape = RoundedCornerShape(24.dp),
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.action),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
                 ) {
                     Icon(imageVector = Icons.Filled.Build, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))

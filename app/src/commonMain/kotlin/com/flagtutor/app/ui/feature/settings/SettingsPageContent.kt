@@ -55,11 +55,11 @@ internal fun SettingsPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -77,7 +77,7 @@ internal fun SettingsPageContent(
                 Text(
                     text = "Theme",
                     style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
-                    color = AppTheme.current.text,
+                    color = AppTheme.current.colors.text,
                 )
                 SingleChoiceSegmentedButtonRow {
                     ThemeMode.entries.forEachIndexed { index, mode ->

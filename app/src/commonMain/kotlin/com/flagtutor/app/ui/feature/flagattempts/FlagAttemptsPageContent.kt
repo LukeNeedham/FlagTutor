@@ -52,11 +52,11 @@ internal fun FlagAttemptsPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         when {
             isLoading -> {
@@ -64,7 +64,7 @@ internal fun FlagAttemptsPageContent(
                     modifier = Modifier.fillMaxSize().padding(innerPadding),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = AppTheme.current.accent)
+                    CircularProgressIndicator(color = AppTheme.current.colors.accent)
                 }
             }
 
@@ -76,7 +76,7 @@ internal fun FlagAttemptsPageContent(
                     Text(
                         text = "No flag attempts recorded",
                         style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                        color = AppTheme.current.textSecondary,
+                        color = AppTheme.current.colors.textSecondary,
                     )
                 }
             }
@@ -84,10 +84,10 @@ internal fun FlagAttemptsPageContent(
             else -> {
                 LazyColumn(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
                     item { FlagAttemptHeaderRow() }
-                    item { HorizontalDivider(color = AppTheme.current.divider) }
+                    item { HorizontalDivider(color = AppTheme.current.colors.divider) }
                     items(attempts) { attempt ->
                         FlagAttemptRow(attempt)
-                        HorizontalDivider(color = AppTheme.current.divider)
+                        HorizontalDivider(color = AppTheme.current.colors.divider)
                     }
                 }
             }
@@ -104,19 +104,19 @@ private fun FlagAttemptHeaderRow() {
         Text(
             text = "Country",
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-            color = AppTheme.current.textSecondary,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = "Guesses",
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-            color = AppTheme.current.textSecondary,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = "Timestamp",
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-            color = AppTheme.current.textSecondary,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(2f),
         )
     }
@@ -134,19 +134,19 @@ private fun FlagAttemptRow(attempt: FlagAttempt) {
         Text(
             text = attempt.alpha2Code.uppercase(),
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-            color = AppTheme.current.text,
+            color = AppTheme.current.colors.text,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = attempt.guessCount.toString(),
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-            color = AppTheme.current.text,
+            color = AppTheme.current.colors.text,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = formatTimestamp(attempt.timestamp),
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-            color = AppTheme.current.textSecondary,
+            color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(2f),
         )
     }

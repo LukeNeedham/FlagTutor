@@ -21,7 +21,7 @@ fun AppLogo(modifier: Modifier = Modifier, size: Dp = 96.dp) {
         modifier = modifier
             .size(size)
             .background(
-                color = AppTheme.current.logoBackground,
+                color = AppTheme.current.colors.logoBackground,
                 shape = CircleShape,
             ),
         contentAlignment = Alignment.Center,

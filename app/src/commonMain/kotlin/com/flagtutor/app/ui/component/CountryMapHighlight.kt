@@ -62,7 +62,7 @@ fun CountryMapHighlight(
             Text(
                 text = "No map data",
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.textSecondary,
+                color = AppTheme.current.colors.textSecondary,
             )
         }
         bmp != null -> Image(

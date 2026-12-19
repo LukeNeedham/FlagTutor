@@ -58,11 +58,11 @@ internal fun AppDebugPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier

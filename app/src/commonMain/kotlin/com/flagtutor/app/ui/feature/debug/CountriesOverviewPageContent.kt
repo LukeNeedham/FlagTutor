@@ -100,11 +100,11 @@ internal fun CountriesOverviewPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when {
@@ -114,12 +114,12 @@ internal fun CountriesOverviewPageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.accent)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                     }
                 }
@@ -135,14 +135,14 @@ internal fun CountriesOverviewPageContent(
                         Icon(
                             imageVector = Icons.Filled.WifiOff,
                             contentDescription = null,
-                            tint = AppTheme.current.failed,
+                            tint = AppTheme.current.colors.failed,
                             modifier = Modifier.height(48.dp),
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load countries.",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
@@ -226,7 +226,7 @@ private fun CountryOverviewRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.current.card, RoundedCornerShape(16.dp))
+            .background(AppTheme.current.colors.card, RoundedCornerShape(16.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -245,7 +245,7 @@ private fun CountryOverviewRow(
             Text(
                 text = country.name,
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.text,
+                color = AppTheme.current.colors.text,
                 modifier = Modifier.weight(1f),
             )
             if (country.wikipediaUrl.isNotEmpty()) {
@@ -256,7 +256,7 @@ private fun CountryOverviewRow(
                     Icon(
                         imageVector = Icons.Filled.Info,
                         contentDescription = "More info",
-                        tint = AppTheme.current.accent,
+                        tint = AppTheme.current.colors.accent,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -268,7 +268,7 @@ private fun CountryOverviewRow(
                 Icon(
                     imageVector = Icons.Filled.Place,
                     contentDescription = "Open in maps",
-                    tint = AppTheme.current.accent,
+                    tint = AppTheme.current.colors.accent,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -279,7 +279,7 @@ private fun CountryOverviewRow(
                 Icon(
                     imageVector = Icons.Filled.PlayArrow,
                     contentDescription = "Open in game",
-                    tint = AppTheme.current.accent,
+                    tint = AppTheme.current.colors.accent,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -293,7 +293,7 @@ private fun CountryOverviewRow(
             Text(
                 text = country.flagSymbolism.orEmpty(),
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
-                color = AppTheme.current.text,
+                color = AppTheme.current.colors.text,
                 maxLines = if (isExpanded) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
@@ -310,12 +310,12 @@ private fun CountryOverviewRow(
                     .clickable(onClick = onMapClick),
             )
         }
-        HorizontalDivider(color = AppTheme.current.divider)
+        HorizontalDivider(color = AppTheme.current.colors.divider)
         if (attemptStats == null) {
             Text(
                 text = "No attempts yet",
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-                color = AppTheme.current.textSecondary,
+                color = AppTheme.current.colors.textSecondary,
             )
         } else {
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -336,12 +336,12 @@ private fun StatItem(label: String, value: String, modifier: Modifier = Modifier
         Text(
             text = value,
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-            color = AppTheme.current.text,
+            color = AppTheme.current.colors.text,
         )
         Text(
             text = label,
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-            color = AppTheme.current.textSecondary,
+            color = AppTheme.current.colors.textSecondary,
         )
     }
 }

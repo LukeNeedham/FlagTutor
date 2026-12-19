@@ -64,11 +64,11 @@ internal fun ExcludedCountriesPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.current.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when {
@@ -78,12 +78,12 @@ internal fun ExcludedCountriesPageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.accent)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                     }
                 }
@@ -97,14 +97,14 @@ internal fun ExcludedCountriesPageContent(
                         Icon(
                             imageVector = Icons.Filled.WifiOff,
                             contentDescription = null,
-                            tint = AppTheme.current.failed,
+                            tint = AppTheme.current.colors.failed,
                             modifier = Modifier.height(48.dp),
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load countries.",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
@@ -137,7 +137,7 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(AppTheme.current.card, RoundedCornerShape(16.dp))
+            .background(AppTheme.current.colors.card, RoundedCornerShape(16.dp))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -149,13 +149,13 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
             Text(
                 text = country.name,
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.text,
+                color = AppTheme.current.colors.text,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = country.alpha2Code.uppercase(),
                 style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-                color = AppTheme.current.textSecondary,
+                color = AppTheme.current.colors.textSecondary,
             )
             if (country.flagWikipediaUrl.isNotEmpty()) {
                 IconButton(
@@ -165,7 +165,7 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
                     Icon(
                         imageVector = Icons.Filled.Info,
                         contentDescription = "Flag article",
-                        tint = AppTheme.current.accent,
+                        tint = AppTheme.current.colors.accent,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -174,7 +174,7 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
         Text(
             text = excluded.reason,
             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
-            color = AppTheme.current.text,
+            color = AppTheme.current.colors.text,
         )
     }
 }

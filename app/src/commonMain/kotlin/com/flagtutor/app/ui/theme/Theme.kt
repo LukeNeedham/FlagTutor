@@ -37,14 +37,14 @@ fun AppTheme(
         // etc.). Feed it from AppTheme so they stay consistent; app code must not read it directly.
         @Suppress("NoMaterialTheme")
         androidx.compose.material3.MaterialTheme(
-            colorScheme = values.toMaterialColorScheme(darkTheme),
+            colorScheme = values.colors.toMaterialColorScheme(darkTheme),
             shapes = MaterialShapes,
             content = content,
         )
     }
 }
 
-private fun AppThemeValues.toMaterialColorScheme(dark: Boolean): ColorScheme {
+private fun AppColors.toMaterialColorScheme(dark: Boolean): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary = accent,

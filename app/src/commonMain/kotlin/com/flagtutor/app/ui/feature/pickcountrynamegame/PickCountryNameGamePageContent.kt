@@ -138,7 +138,7 @@ internal fun PickCountryNameGamePageContent(
     val speed = LocalAnimationSpeed.current
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.current.background,
+        color = AppTheme.current.colors.background,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxSize().padding(top = FlagTopMargin)) {
@@ -149,12 +149,12 @@ internal fun PickCountryNameGamePageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.accent)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading flags…",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                     }
                 }
@@ -171,7 +171,7 @@ internal fun PickCountryNameGamePageContent(
                         Text(
                             text = "Couldn't load flags. Please try again.",
                             style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.textSecondary,
+                            color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
@@ -621,8 +621,8 @@ private fun floodColorsFor(state: PickCountryNameGameUiState.Success): Pair<Colo
         state.colors[checkerboardColorOrder(state.colors)[correctIndex]]
     } else null
     return Pair(
-        extracted?.containerColor ?: AppTheme.current.option,
-        extracted?.contentColor ?: AppTheme.current.onOption,
+        extracted?.containerColor ?: AppTheme.current.colors.option,
+        extracted?.contentColor ?: AppTheme.current.colors.onOption,
     )
 }
 
