@@ -76,7 +76,7 @@ internal fun SettingsPageContent(
             ) {
                 Text(
                     text = "Theme",
-                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
                     color = AppTheme.current.colors.text,
                 )
                 SingleChoiceSegmentedButtonRow {

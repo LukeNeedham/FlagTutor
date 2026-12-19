@@ -118,7 +118,7 @@ internal fun CountriesOverviewPageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                     }
@@ -141,7 +141,7 @@ internal fun CountriesOverviewPageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load countries.",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
@@ -244,7 +244,7 @@ private fun CountryOverviewRow(
             )
             Text(
                 text = country.name,
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.text,
                 modifier = Modifier.weight(1f),
             )
@@ -292,7 +292,7 @@ private fun CountryOverviewRow(
             var isExpanded by remember { mutableStateOf(false) }
             Text(
                 text = country.flagSymbolism.orEmpty(),
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
                 color = AppTheme.current.colors.text,
                 maxLines = if (isExpanded) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
@@ -314,7 +314,7 @@ private fun CountryOverviewRow(
         if (attemptStats == null) {
             Text(
                 text = "No attempts yet",
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
                 color = AppTheme.current.colors.textSecondary,
             )
         } else {
@@ -335,12 +335,12 @@ private fun StatItem(label: String, value: String, modifier: Modifier = Modifier
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = value,
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
             color = AppTheme.current.colors.text,
         )
         Text(
             text = label,
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
             color = AppTheme.current.colors.textSecondary,
         )
     }

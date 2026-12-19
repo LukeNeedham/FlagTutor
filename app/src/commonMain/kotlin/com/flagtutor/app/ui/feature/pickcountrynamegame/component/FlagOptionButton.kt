@@ -124,7 +124,7 @@ fun FlagOptionButton(
         Text(
             text = country.name,
             color = activeContentColor,
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
             textAlign = TextAlign.Center,
         )
     }

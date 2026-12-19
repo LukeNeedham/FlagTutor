@@ -62,7 +62,7 @@ internal fun CreditsPageContent(
         ) {
             Text(
                 text = "Country maps",
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
                 color = AppTheme.current.colors.text,
             )
             Text(
@@ -70,20 +70,20 @@ internal fun CreditsPageContent(
                     "Wikimedia Commons. These images are created by Wikipedia contributors and are " +
                     "licensed under Creative Commons Attribution-ShareAlike or the GNU Free " +
                     "Documentation License.",
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.textSecondary,
             )
             Text(
                 text = "For the author and full license of a specific map, open that country's " +
                     "Wikipedia page (available from its flag screen) and view the image's file " +
                     "description page.",
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.textSecondary,
             )
             TextButton(onClick = { onLinkClick(COMMONS_LICENSING_URL) }) {
                 Text(
                     text = "commons.wikimedia.org/wiki/Commons:Licensing",
-                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 )
             }
         }

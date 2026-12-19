@@ -153,7 +153,7 @@ internal fun PickCountryNameGamePageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading flags…",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                     }
@@ -170,7 +170,7 @@ internal fun PickCountryNameGamePageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load flags. Please try again.",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
@@ -327,12 +327,12 @@ internal fun PickCountryNameGamePageContent(
                                                     ) {
                                                         Text(
                                                             text = state.flag.name,
-                                                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 32.sp, lineHeight = 40.sp),
+                                                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 32.sp, lineHeight = 40.sp),
                                                             color = floodContentColor,
                                                             maxLines = 1,
                                                             autoSize = TextAutoSize.StepBased(
                                                                 minFontSize = 12.sp,
-                                                                maxFontSize = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 32.sp, lineHeight = 40.sp).fontSize,
+                                                                maxFontSize = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 32.sp, lineHeight = 40.sp).fontSize,
                                                             ),
                                                             modifier = Modifier.weight(1f),
                                                         )
@@ -372,7 +372,7 @@ internal fun PickCountryNameGamePageContent(
                                                         when (page) {
                                                             0 -> Text(
                                                                 text = state.flag.flagSymbolism.orEmpty(),
-                                                                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                                                                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                                                                 color = textColor,
                                                                 // Scrolls within the pager's height, so long text stays clear of the page indicator.
                                                                 modifier = Modifier
@@ -535,7 +535,7 @@ internal fun PickCountryNameGamePageContent(
                                 ) {
                                     Text(
                                         text = "Next",
-                                        style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                                        style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Icon(

@@ -75,7 +75,7 @@ internal fun FlagAttemptsPageContent(
                 ) {
                     Text(
                         text = "No flag attempts recorded",
-                        style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                        style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                         color = AppTheme.current.colors.textSecondary,
                     )
                 }
@@ -103,19 +103,19 @@ private fun FlagAttemptHeaderRow() {
     ) {
         Text(
             text = "Country",
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
             color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = "Guesses",
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
             color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = "Timestamp",
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
             color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(2f),
         )
@@ -133,19 +133,19 @@ private fun FlagAttemptRow(attempt: FlagAttempt) {
     ) {
         Text(
             text = attempt.alpha2Code.uppercase(),
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
             color = AppTheme.current.colors.text,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = attempt.guessCount.toString(),
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
             color = AppTheme.current.colors.text,
             modifier = Modifier.weight(1f),
         )
         Text(
             text = formatTimestamp(attempt.timestamp),
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
             color = AppTheme.current.colors.textSecondary,
             modifier = Modifier.weight(2f),
         )

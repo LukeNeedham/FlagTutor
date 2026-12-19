@@ -61,7 +61,7 @@ fun CountryMapHighlight(
         notFound -> Box(modifier = shapedModifier, contentAlignment = Alignment.Center) {
             Text(
                 text = "No map data",
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.textSecondary,
             )
         }

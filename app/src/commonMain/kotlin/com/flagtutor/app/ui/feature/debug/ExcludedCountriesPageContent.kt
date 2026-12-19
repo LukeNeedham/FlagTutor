@@ -82,7 +82,7 @@ internal fun ExcludedCountriesPageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                     }
@@ -103,7 +103,7 @@ internal fun ExcludedCountriesPageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load countries.",
-                            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                             color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
@@ -148,13 +148,13 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
         ) {
             Text(
                 text = country.name,
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.text,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = country.alpha2Code.uppercase(),
-                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
+                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
                 color = AppTheme.current.colors.textSecondary,
             )
             if (country.flagWikipediaUrl.isNotEmpty()) {
@@ -173,7 +173,7 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
         }
         Text(
             text = excluded.reason,
-            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
+            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
             color = AppTheme.current.colors.text,
         )
     }

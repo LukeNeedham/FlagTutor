@@ -135,7 +135,7 @@ shared library `com.lukeneedham:common` (source in `LukeNeedham/ci-workflows`, `
 - Never hardcode colours (`Color.White`, `Color(0xFF...)`, hex in composables) in UI code. Always read
   them from the theme: `AppTheme.current.colors.*` (`ui/theme/AppColors.kt`, grouped in `AppThemeValues`), one class behind one composition local. A colour is named
   for what it is used for, never for a Material slot (`card`, `divider`, `accent`, `failed`, not `surface`, `outline`, `primary`, `error`): add a name
-  for a new meaning, even if its value repeats another's. The theme holds colours and the typeface (`AppTheme.current.fontFamily`) only,
+  for a new meaning, even if its value repeats another's. The theme holds colours and the typeface (`AppTheme.current.typefaces.body`, class `AppTypefaces`, named for their use) only,
   as the convention says (`docs/app-conventions.md` in `LukeNeedham/ci-workflows`): **no text-style scale and no shapes in the theme**. Each
   `Text` sets its own `TextStyle` (font family from the theme, size, line height and weight inline), and a shape is a `RoundedCornerShape(...)`
   where it is used. Never reference `MaterialTheme` in app code; it is only populated from `AppTheme` in `Theme.kt` (one line, `@Suppress("NoMaterialTheme")`)

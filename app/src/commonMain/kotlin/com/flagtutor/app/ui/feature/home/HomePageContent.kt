@@ -63,14 +63,14 @@ internal fun HomePageContent(
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
                     text = title,
-                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
                     color = AppTheme.current.colors.text,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = subtitle,
-                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                     color = AppTheme.current.colors.textSecondary,
                     textAlign = TextAlign.Center,
                 )
@@ -88,7 +88,7 @@ internal fun HomePageContent(
             ) {
                 Icon(imageVector = Icons.Filled.Public, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Guess Country", style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Guess Country", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -101,7 +101,7 @@ internal fun HomePageContent(
             ) {
                 Icon(imageVector = Icons.Filled.Settings, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Settings", style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Settings", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -114,7 +114,7 @@ internal fun HomePageContent(
             ) {
                 Icon(imageVector = Icons.Filled.Info, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Credits", style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Credits", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             if (onDebugClick != null) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -128,7 +128,7 @@ internal fun HomePageContent(
                 ) {
                     Icon(imageVector = Icons.Filled.Build, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Debug", style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                    Text(text = "Debug", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
                 }
             }
         }
