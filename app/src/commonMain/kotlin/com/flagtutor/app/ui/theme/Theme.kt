@@ -10,10 +10,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import com.flagtutor.app.domain.model.ThemeMode
 
-internal val LocalAppTheme = staticCompositionLocalOf { LightAppThemeValues }
+internal val LocalAppTheme = staticCompositionLocalOf { appThemeValues(dark = false) }
+
+/** Only the colours differ between light and dark: the typefaces are built once, here. */
+internal fun appThemeValues(dark: Boolean) = AppThemeValues(
+    colors = if (dark) DarkColors else LightColors,
+    typefaces = AppThemeValues.Typefaces(body = FontFamily.Default),
+)
 
 /** Entry point for reading the app's theme: `AppTheme.current`. */
 object AppTheme {
@@ -31,7 +38,7 @@ fun AppTheme(
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val values = if (darkTheme) DarkAppThemeValues else LightAppThemeValues
+    val values = appThemeValues(darkTheme)
     CompositionLocalProvider(LocalAppTheme provides values) {
         // Material components read MaterialTheme internally for their defaults (ripple, text selection,
         // etc.). Feed it from AppTheme so they stay consistent; app code must not read it directly.
