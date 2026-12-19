@@ -1,5 +1,7 @@
 package com.flagtutor.app.ui.feature.pickcountrynamegame
 
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import com.flagtutor.app.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.animation.AnimatedContent
@@ -136,7 +138,7 @@ internal fun PickCountryNameGamePageContent(
     val speed = LocalAnimationSpeed.current
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background,
+        color = AppTheme.current.colors.background,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxSize().padding(top = FlagTopMargin)) {
@@ -147,12 +149,12 @@ internal fun PickCountryNameGamePageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.colors.primary)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading flags…",
-                            style = AppTheme.typography.bodyLarge,
-                            color = AppTheme.colors.textSecondary,
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            color = AppTheme.current.colors.textSecondary,
                         )
                     }
                 }
@@ -168,11 +170,11 @@ internal fun PickCountryNameGamePageContent(
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Couldn't load flags. Please try again.",
-                            style = AppTheme.typography.bodyLarge,
-                            color = AppTheme.colors.textSecondary,
+                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                            color = AppTheme.current.colors.textSecondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        Button(onClick = onRetry, shape = AppTheme.shapes.large) {
+                        Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
                             Icon(imageVector = Icons.Filled.Refresh, contentDescription = null)
                             Spacer(modifier = Modifier.width(8.dp))
                             Text("Retry")
@@ -325,12 +327,12 @@ internal fun PickCountryNameGamePageContent(
                                                     ) {
                                                         Text(
                                                             text = state.flag.name,
-                                                            style = AppTheme.typography.headlineLarge,
+                                                            style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 32.sp, lineHeight = 40.sp),
                                                             color = floodContentColor,
                                                             maxLines = 1,
                                                             autoSize = TextAutoSize.StepBased(
                                                                 minFontSize = 12.sp,
-                                                                maxFontSize = AppTheme.typography.headlineLarge.fontSize,
+                                                                maxFontSize = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 32.sp, lineHeight = 40.sp).fontSize,
                                                             ),
                                                             modifier = Modifier.weight(1f),
                                                         )
@@ -370,7 +372,7 @@ internal fun PickCountryNameGamePageContent(
                                                         when (page) {
                                                             0 -> Text(
                                                                 text = state.flag.flagSymbolism.orEmpty(),
-                                                                style = AppTheme.typography.bodyLarge,
+                                                                style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
                                                                 color = textColor,
                                                                 // Scrolls within the pager's height, so long text stays clear of the page indicator.
                                                                 modifier = Modifier
@@ -533,7 +535,7 @@ internal fun PickCountryNameGamePageContent(
                                 ) {
                                     Text(
                                         text = "Next",
-                                        style = AppTheme.typography.titleMedium,
+                                        style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Icon(
@@ -619,8 +621,8 @@ private fun floodColorsFor(state: PickCountryNameGameUiState.Success): Pair<Colo
         state.colors[checkerboardColorOrder(state.colors)[correctIndex]]
     } else null
     return Pair(
-        extracted?.containerColor ?: AppTheme.colors.option,
-        extracted?.contentColor ?: AppTheme.colors.onOption,
+        extracted?.containerColor ?: AppTheme.current.colors.option,
+        extracted?.contentColor ?: AppTheme.current.colors.onOption,
     )
 }
 

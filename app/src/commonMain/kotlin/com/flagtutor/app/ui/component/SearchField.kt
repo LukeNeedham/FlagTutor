@@ -1,6 +1,7 @@
 package com.flagtutor.app.ui.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -11,6 +12,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.flagtutor.app.ui.theme.AppTheme
 
 /**
@@ -47,19 +49,19 @@ fun ComposeSearchField(
             }
         },
         singleLine = true,
-        shape = AppTheme.shapes.large,
+        shape = RoundedCornerShape(24.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = AppTheme.colors.text,
-            unfocusedTextColor = AppTheme.colors.text,
-            focusedBorderColor = AppTheme.colors.primary,
-            unfocusedBorderColor = AppTheme.colors.divider,
-            focusedLeadingIconColor = AppTheme.colors.textSecondary,
-            unfocusedLeadingIconColor = AppTheme.colors.textSecondary,
-            focusedTrailingIconColor = AppTheme.colors.textSecondary,
-            unfocusedTrailingIconColor = AppTheme.colors.textSecondary,
-            focusedPlaceholderColor = AppTheme.colors.textSecondary,
-            unfocusedPlaceholderColor = AppTheme.colors.textSecondary,
-            cursorColor = AppTheme.colors.primary,
+            focusedTextColor = AppTheme.current.colors.text,
+            unfocusedTextColor = AppTheme.current.colors.text,
+            focusedBorderColor = AppTheme.current.colors.accent,
+            unfocusedBorderColor = AppTheme.current.colors.divider,
+            focusedLeadingIconColor = AppTheme.current.colors.textSecondary,
+            unfocusedLeadingIconColor = AppTheme.current.colors.textSecondary,
+            focusedTrailingIconColor = AppTheme.current.colors.textSecondary,
+            unfocusedTrailingIconColor = AppTheme.current.colors.textSecondary,
+            focusedPlaceholderColor = AppTheme.current.colors.textSecondary,
+            unfocusedPlaceholderColor = AppTheme.current.colors.textSecondary,
+            cursorColor = AppTheme.current.colors.accent,
         ),
     )
 }

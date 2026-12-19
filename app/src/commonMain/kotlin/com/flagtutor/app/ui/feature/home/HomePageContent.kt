@@ -1,5 +1,9 @@
 package com.flagtutor.app.ui.feature.home
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.flagtutor.app.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +44,7 @@ internal fun HomePageContent(
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = AppTheme.colors.background,
+        color = AppTheme.current.colors.background,
     ) {
         Column(
             modifier = Modifier
@@ -59,15 +63,15 @@ internal fun HomePageContent(
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
                     text = title,
-                    style = AppTheme.typography.displaySmall,
-                    color = AppTheme.colors.onBackground,
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
+                    color = AppTheme.current.colors.text,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = subtitle,
-                    style = AppTheme.typography.bodyLarge,
-                    color = AppTheme.colors.textSecondary,
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
+                    color = AppTheme.current.colors.textSecondary,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -75,16 +79,16 @@ internal fun HomePageContent(
             Button(
                 onClick = onGuessCountryClick,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
-                shape = AppTheme.shapes.large,
+                shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = AppTheme.colors.onBackground,
-                    contentColor = AppTheme.colors.background,
+                    containerColor = AppTheme.current.colors.action,
+                    contentColor = AppTheme.current.colors.background,
                 ),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
             ) {
                 Icon(imageVector = Icons.Filled.Public, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Guess Country", style = AppTheme.typography.titleMedium)
+                Text(text = "Guess Country", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -92,12 +96,12 @@ internal fun HomePageContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),
-                shape = AppTheme.shapes.large,
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.onBackground),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
             ) {
                 Icon(imageVector = Icons.Filled.Settings, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Settings", style = AppTheme.typography.titleMedium)
+                Text(text = "Settings", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -105,12 +109,12 @@ internal fun HomePageContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(48.dp),
-                shape = AppTheme.shapes.large,
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.onBackground),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
             ) {
                 Icon(imageVector = Icons.Filled.Info, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Credits", style = AppTheme.typography.titleMedium)
+                Text(text = "Credits", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
             }
             if (onDebugClick != null) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -119,12 +123,12 @@ internal fun HomePageContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = AppTheme.shapes.large,
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.onBackground),
+                    shape = RoundedCornerShape(24.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
                 ) {
                     Icon(imageVector = Icons.Filled.Build, contentDescription = null)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Debug", style = AppTheme.typography.titleMedium)
+                    Text(text = "Debug", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
                 }
             }
         }

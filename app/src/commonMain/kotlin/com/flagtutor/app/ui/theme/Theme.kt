@@ -1,8 +1,8 @@
 package com.flagtutor.app.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -10,20 +10,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
 import com.flagtutor.app.domain.model.ThemeMode
 
-internal val LocalAppColors = staticCompositionLocalOf { LightAppColors }
-internal val LocalAppTypography = staticCompositionLocalOf { DefaultAppTypography }
-internal val LocalAppShapes = staticCompositionLocalOf { DefaultAppShapes }
+internal val LocalAppTheme = staticCompositionLocalOf<AppThemeValues> { error("No AppTheme provided") }
 
-/** Entry point for reading the app's theme: `AppTheme.colors`, `AppTheme.typography`, `AppTheme.shapes`. */
+/** Entry point for reading the app's theme: `AppTheme.current`. */
 object AppTheme {
-    val colors: AppColors
-        @Composable @ReadOnlyComposable get() = LocalAppColors.current
-    val typography: AppTypography
-        @Composable @ReadOnlyComposable get() = LocalAppTypography.current
-    val shapes: AppShapes
-        @Composable @ReadOnlyComposable get() = LocalAppShapes.current
+    val current: AppThemeValues
+        @Composable @ReadOnlyComposable get() = LocalAppTheme.current
 }
 
 @Composable
@@ -36,34 +32,35 @@ fun AppTheme(
         ThemeMode.Light -> false
         ThemeMode.Dark -> true
     }
-    val colors = if (darkTheme) DarkAppColors else LightAppColors
-    CompositionLocalProvider(
-        LocalAppColors provides colors,
-        LocalAppTypography provides DefaultAppTypography,
-        LocalAppShapes provides DefaultAppShapes,
-    ) {
+    // Only the colours differ between light and dark: the typefaces are built once, here
+    val values = AppThemeValues(
+        colors = if (darkTheme) DarkColors else LightColors,
+        typefaces = AppThemeValues.Typefaces(body = FontFamily.Default),
+    )
+    CompositionLocalProvider(LocalAppTheme provides values) {
         // Material components read MaterialTheme internally for their defaults (ripple, text selection,
         // etc.). Feed it from AppTheme so they stay consistent; app code must not read it directly.
-        MaterialTheme(
-            colorScheme = colors.toMaterialColorScheme(darkTheme),
-            shapes = DefaultAppShapes.toMaterialShapes(),
+        @Suppress("NoMaterialTheme")
+        androidx.compose.material3.MaterialTheme(
+            colorScheme = values.colors.toMaterialColorScheme(darkTheme),
+            shapes = MaterialShapes,
             content = content,
         )
     }
 }
 
-private fun AppColors.toMaterialColorScheme(dark: Boolean): ColorScheme {
+private fun AppThemeValues.Colors.toMaterialColorScheme(dark: Boolean): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
-        primary = primary,
-        onPrimary = onPrimary,
+        primary = accent,
+        onPrimary = onAccent,
         secondaryContainer = option,
         onSecondaryContainer = onOption,
         tertiary = correct,
         onTertiary = onCorrect,
-        error = error,
+        error = failed,
         background = background,
-        onBackground = onBackground,
+        onBackground = text,
         surface = background,
         onSurface = text,
         surfaceVariant = card,
@@ -72,10 +69,11 @@ private fun AppColors.toMaterialColorScheme(dark: Boolean): ColorScheme {
     )
 }
 
-private fun AppShapes.toMaterialShapes() = Shapes(
-    extraSmall = extraSmall,
-    small = small,
-    medium = medium,
-    large = large,
-    extraLarge = extraLarge,
+/** The corner shapes Material components fall back to. The app's own code sets its shapes where it uses them. */
+private val MaterialShapes = Shapes(
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(32.dp),
 )

@@ -15,7 +15,7 @@ import androidx.core.view.WindowCompat
 @Composable
 fun SystemBarsAppearance() {
     val view = LocalView.current
-    val isLight = AppTheme.colors.background.luminance() > 0.5f
+    val isLight = AppTheme.current.colors.background.luminance() > 0.5f
     SideEffect {
         val window = (view.context as Activity).window
         WindowCompat.getInsetsController(window, view).apply {

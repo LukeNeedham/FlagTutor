@@ -133,9 +133,13 @@ shared library `com.lukeneedham:common` (source in `LukeNeedham/ci-workflows`, `
 ### Colours
 
 - Never hardcode colours (`Color.White`, `Color(0xFF...)`, hex in composables) in UI code. Always read
-  them from the theme: `AppTheme.colors.*` (`ui/theme/AppColors.kt`), named by usage. Likewise use
-  `AppTheme.typography.*` and `AppTheme.shapes.*`. Never reference `MaterialTheme` in app code; it is only
-  populated from `AppTheme` in `Theme.kt` so Material components pick up matching defaults. Define raw
+  them from the theme: `AppTheme.current.colors.*` (nested class `AppThemeValues.Colors`, `ui/theme/AppThemeValues.kt`), one class behind one composition local. A colour is named
+  for what it is used for, never for a Material slot (`card`, `divider`, `accent`, `failed`, not `surface`, `outline`, `primary`, `error`): add a name
+  for a new meaning, even if its value repeats another's. The theme holds colours and the typeface (`AppTheme.current.typefaces.body`, nested class `AppThemeValues.Typefaces`, named for their use) only,
+  as the convention says (`docs/app-conventions.md` in `LukeNeedham/ci-workflows`): **no text-style scale and no shapes in the theme**. Each
+  `Text` sets its own `TextStyle` (font family from the theme, size, line height and weight inline), and a shape is a `RoundedCornerShape(...)`
+  where it is used. Never reference `MaterialTheme` in app code; it is only populated from `AppTheme` in `Theme.kt` (one line, `@Suppress("NoMaterialTheme")`)
+  so Material components pick up matching defaults. Define raw
   values only in `ui/theme/Color.kt`, with a light and a dark variant, and check contrast in both themes.
 - Exceptions: colours that are data rather than styling (per-flag colours from `FlagColorDataSource`)
   and the Android launcher icon resources.

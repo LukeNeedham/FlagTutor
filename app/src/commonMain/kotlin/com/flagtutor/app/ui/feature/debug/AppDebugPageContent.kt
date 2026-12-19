@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.debug
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.flagtutor.app.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Arrangement
@@ -57,11 +58,11 @@ internal fun AppDebugPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.colors.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.colors.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -84,7 +85,7 @@ private fun DebugLink(icon: ImageVector, label: String, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().height(56.dp),
-        shape = AppTheme.shapes.large,
+        shape = RoundedCornerShape(24.dp),
     ) {
         Icon(imageVector = icon, contentDescription = null)
         Spacer(modifier = Modifier.padding(horizontal = 8.dp))

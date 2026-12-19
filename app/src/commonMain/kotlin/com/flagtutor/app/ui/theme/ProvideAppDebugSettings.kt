@@ -1,30 +1,29 @@
 package com.flagtutor.app.ui.theme
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.font.FontFamily
 import com.lukeneedham.common.ui.DebugTheme
 import com.lukeneedham.common.ui.ProvideDebugSettings
 
 /**
- * [ProvideDebugSettings] with the shared library's debug pages themed to match the app's Material
- * theme. Place it inside the app's theme, since it reads the colours and font from there.
+ * [ProvideDebugSettings] with the shared library's debug pages themed to match the app. Place it inside the app's theme, since it
+ * reads the colours and the font from there. The library's `DebugTheme` has Material-style slot names: this is where the app's own are translated.
  */
 @Composable
 fun ProvideAppDebugSettings(content: @Composable () -> Unit) {
-    val colors = MaterialTheme.colorScheme
+    val theme = AppTheme.current
+    val colors = theme.colors
     ProvideDebugSettings(
         theme = DebugTheme(
             background = colors.background,
-            onBackground = colors.onBackground,
-            surface = colors.surfaceVariant,
-            onSurface = colors.onSurfaceVariant,
-            primary = colors.primary,
-            onPrimary = colors.onPrimary,
-            outline = colors.outline,
-            error = colors.error,
-            warning = colors.tertiary,
-            fontFamily = MaterialTheme.typography.bodyMedium.fontFamily ?: FontFamily.Default,
+            onBackground = colors.text,
+            surface = colors.card,
+            onSurface = colors.textSecondary,
+            primary = colors.accent,
+            onPrimary = colors.onAccent,
+            outline = colors.divider,
+            error = colors.failed,
+            warning = colors.correct,
+            fontFamily = theme.typefaces.body,
         ),
         content = content,
     )

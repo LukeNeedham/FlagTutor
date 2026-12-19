@@ -1,5 +1,8 @@
 package com.flagtutor.app.ui.feature.settings
 
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.flagtutor.app.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Arrangement
@@ -52,11 +55,11 @@ internal fun SettingsPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.colors.background,
+                    containerColor = AppTheme.current.colors.background,
                 ),
             )
         },
-        containerColor = AppTheme.colors.background,
+        containerColor = AppTheme.current.colors.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -73,8 +76,8 @@ internal fun SettingsPageContent(
             ) {
                 Text(
                     text = "Theme",
-                    style = AppTheme.typography.titleMedium,
-                    color = AppTheme.colors.onBackground,
+                    style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                    color = AppTheme.current.colors.text,
                 )
                 SingleChoiceSegmentedButtonRow {
                     ThemeMode.entries.forEachIndexed { index, mode ->
