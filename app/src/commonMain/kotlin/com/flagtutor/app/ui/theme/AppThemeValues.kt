@@ -1,6 +1,8 @@
 package com.flagtutor.app.ui.theme
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 
 /**
  * What the theme holds, in groups: the [colors] and the [typefaces]. The theme has no text styles or shapes (`docs/app-conventions.md` in
@@ -8,10 +10,48 @@ import androidx.compose.runtime.Immutable
  */
 @Immutable
 data class AppThemeValues(
-    val colors: AppColors,
-    val typefaces: AppTypefaces,
-)
+    val colors: Colors,
+    val typefaces: Typefaces,
+) {
+    /**
+     * Every colour this app uses, read as `AppTheme.current.colors`. A colour is named for what it is used for, never for a Material slot
+     * (`docs/app-conventions.md` in ci-workflows, *Theme*).
+     */
+    @Immutable
+    data class Colors(
+        /** Page background. */
+        val background: Color,
+        /** The fill of the main action buttons, the text of the text buttons, and the outline of an answer option. */
+        val action: Color,
+        /** Default body text. */
+        val text: Color,
+        /** De-emphasised text and icons. */
+        val textSecondary: Color,
+        /** Brand accent, e.g. progress indicators and highlighted icons. */
+        val accent: Color,
+        /** Content on a filled button or option. */
+        val onAccent: Color,
+        /** Default fill of an answer option, and the content on it. */
+        val option: Color,
+        val onOption: Color,
+        /** Fill of the correct answer, and the content on it. */
+        val correct: Color,
+        val onCorrect: Color,
+        /** A wrong answer, and error icons. */
+        val failed: Color,
+        /** Fill of raised cards. */
+        val card: Color,
+        val divider: Color,
+        val logoBackground: Color,
+    )
 
-internal val LightAppThemeValues = AppThemeValues(colors = LightAppColors, typefaces = DefaultAppTypefaces)
-
-internal val DarkAppThemeValues = AppThemeValues(colors = DarkAppColors, typefaces = DefaultAppTypefaces)
+    /**
+     * Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`
+     * in the name; one typeface is one field, `body`.
+     */
+    @Immutable
+    data class Typefaces(
+        /** All text. */
+        val body: FontFamily,
+    )
+}

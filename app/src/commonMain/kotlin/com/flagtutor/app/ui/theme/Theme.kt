@@ -44,7 +44,7 @@ fun AppTheme(
     }
 }
 
-private fun AppColors.toMaterialColorScheme(dark: Boolean): ColorScheme {
+private fun AppThemeValues.Colors.toMaterialColorScheme(dark: Boolean): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary = accent,
