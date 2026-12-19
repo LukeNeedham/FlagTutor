@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
 import com.flagtutor.app.ui.theme.AppTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -45,8 +47,8 @@ fun BoundedCountryMap(
             Box(modifier = shapedModifier, contentAlignment = Alignment.Center) {
                 Text(
                     text = "No map data",
-                    style = AppTheme.typography.bodyMedium,
-                    color = AppTheme.colors.textSecondary,
+                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                    color = AppTheme.current.textSecondary,
                 )
             }
         } else {

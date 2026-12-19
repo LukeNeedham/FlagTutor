@@ -1,6 +1,7 @@
 package com.flagtutor.app.ui.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
@@ -11,6 +12,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.flagtutor.app.ui.theme.AppTheme
 
 /**
@@ -47,19 +49,19 @@ fun ComposeSearchField(
             }
         },
         singleLine = true,
-        shape = AppTheme.shapes.large,
+        shape = RoundedCornerShape(24.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = AppTheme.colors.text,
-            unfocusedTextColor = AppTheme.colors.text,
-            focusedBorderColor = AppTheme.colors.primary,
-            unfocusedBorderColor = AppTheme.colors.divider,
-            focusedLeadingIconColor = AppTheme.colors.textSecondary,
-            unfocusedLeadingIconColor = AppTheme.colors.textSecondary,
-            focusedTrailingIconColor = AppTheme.colors.textSecondary,
-            unfocusedTrailingIconColor = AppTheme.colors.textSecondary,
-            focusedPlaceholderColor = AppTheme.colors.textSecondary,
-            unfocusedPlaceholderColor = AppTheme.colors.textSecondary,
-            cursorColor = AppTheme.colors.primary,
+            focusedTextColor = AppTheme.current.text,
+            unfocusedTextColor = AppTheme.current.text,
+            focusedBorderColor = AppTheme.current.accent,
+            unfocusedBorderColor = AppTheme.current.divider,
+            focusedLeadingIconColor = AppTheme.current.textSecondary,
+            unfocusedLeadingIconColor = AppTheme.current.textSecondary,
+            focusedTrailingIconColor = AppTheme.current.textSecondary,
+            unfocusedTrailingIconColor = AppTheme.current.textSecondary,
+            focusedPlaceholderColor = AppTheme.current.textSecondary,
+            unfocusedPlaceholderColor = AppTheme.current.textSecondary,
+            cursorColor = AppTheme.current.accent,
         ),
     )
 }

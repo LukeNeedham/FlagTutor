@@ -2,64 +2,74 @@ package com.flagtutor.app.ui.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 
-/** The colours used by this app, named by how they are used rather than by Material slot. */
+/**
+ * Every colour and the typeface this app uses. A colour is named for what it is used for, never for a Material slot, and the theme has no
+ * text styles or shapes (`docs/app-conventions.md` in ci-workflows, *Theme*). Read them with `AppTheme.current`.
+ */
 @Immutable
-data class AppColors(
+data class AppThemeValues(
     /** Page background. */
     val background: Color,
-    /** Content (text, icons) drawn directly on [background]; also the fill of primary action buttons. */
-    val onBackground: Color,
+    /** The fill of the main action buttons, the text of the text buttons, and the outline of an answer option. */
+    val action: Color,
     /** Default body text. */
     val text: Color,
     /** De-emphasised text and icons. */
     val textSecondary: Color,
     /** Brand accent, e.g. progress indicators and highlighted icons. */
-    val primary: Color,
-    val onPrimary: Color,
+    val accent: Color,
+    /** Content on a filled button or option. */
+    val onAccent: Color,
     /** Default fill of an answer option, and the content on it. */
     val option: Color,
     val onOption: Color,
     /** Fill of the correct answer, and the content on it. */
     val correct: Color,
     val onCorrect: Color,
-    val error: Color,
+    /** A wrong answer, and error icons. */
+    val failed: Color,
     /** Fill of raised cards. */
     val card: Color,
     val divider: Color,
     val logoBackground: Color,
+    /** The typeface of every text. */
+    val fontFamily: FontFamily,
 )
 
-internal val LightAppColors = AppColors(
+internal val LightAppThemeValues = AppThemeValues(
     background = LightBackground,
-    onBackground = LightOnBackground,
+    action = LightAction,
     text = LightText,
     textSecondary = LightTextSecondary,
-    primary = LightPrimary,
-    onPrimary = LightOnPrimary,
+    accent = LightAccent,
+    onAccent = LightOnAccent,
     option = LightOption,
     onOption = LightOnOption,
     correct = LightCorrect,
     onCorrect = LightOnCorrect,
-    error = LightError,
+    failed = LightFailed,
     card = LightCard,
     divider = LightDivider,
     logoBackground = LightLogoBackground,
+    fontFamily = FontFamily.Default,
 )
 
-internal val DarkAppColors = AppColors(
+internal val DarkAppThemeValues = AppThemeValues(
     background = DarkBackground,
-    onBackground = DarkOnBackground,
+    action = DarkAction,
     text = DarkText,
     textSecondary = DarkTextSecondary,
-    primary = DarkPrimary,
-    onPrimary = DarkOnPrimary,
+    accent = DarkAccent,
+    onAccent = DarkOnAccent,
     option = DarkOption,
     onOption = DarkOnOption,
     correct = DarkCorrect,
     onCorrect = DarkOnCorrect,
-    error = DarkError,
+    failed = DarkFailed,
     card = DarkCard,
     divider = DarkDivider,
     logoBackground = DarkLogoBackground,
+    fontFamily = FontFamily.Default,
 )

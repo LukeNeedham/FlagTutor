@@ -1,5 +1,8 @@
 package com.flagtutor.app.ui.feature.credits
 
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.flagtutor.app.ui.theme.AppTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Arrangement
@@ -43,11 +46,11 @@ internal fun CreditsPageContent(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.colors.background,
+                    containerColor = AppTheme.current.background,
                 ),
             )
         },
-        containerColor = AppTheme.colors.background,
+        containerColor = AppTheme.current.background,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -59,28 +62,28 @@ internal fun CreditsPageContent(
         ) {
             Text(
                 text = "Country maps",
-                style = AppTheme.typography.titleMedium,
-                color = AppTheme.colors.onBackground,
+                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                color = AppTheme.current.text,
             )
             Text(
                 text = "Each country's map image is sourced from its Wikipedia article and hosted on " +
                     "Wikimedia Commons. These images are created by Wikipedia contributors and are " +
                     "licensed under Creative Commons Attribution-ShareAlike or the GNU Free " +
                     "Documentation License.",
-                style = AppTheme.typography.bodyMedium,
-                color = AppTheme.colors.textSecondary,
+                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                color = AppTheme.current.textSecondary,
             )
             Text(
                 text = "For the author and full license of a specific map, open that country's " +
                     "Wikipedia page (available from its flag screen) and view the image's file " +
                     "description page.",
-                style = AppTheme.typography.bodyMedium,
-                color = AppTheme.colors.textSecondary,
+                style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                color = AppTheme.current.textSecondary,
             )
             TextButton(onClick = { onLinkClick(COMMONS_LICENSING_URL) }) {
                 Text(
                     text = "commons.wikimedia.org/wiki/Commons:Licensing",
-                    style = AppTheme.typography.bodyMedium,
+                    style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 )
             }
         }

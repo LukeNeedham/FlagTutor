@@ -5,7 +5,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.flagtutor.app.ui.util.clickableNoRipple
 import com.flagtutor.app.ui.theme.AppTheme
 import androidx.compose.material3.Text
@@ -54,7 +58,7 @@ fun FlagOptionButton(
     enabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = AppTheme.shapes.large,
+    shape: Shape = RoundedCornerShape(24.dp),
     containerColor: Color? = null,
     contentColor: Color? = null,
     /** Called with the position, within this button, of each touch down on it. */
@@ -69,14 +73,14 @@ fun FlagOptionButton(
     }
 
     val currentOnTouch by rememberUpdatedState(onTouch)
-    val activeContainerColor = containerColor ?: AppTheme.colors.option
+    val activeContainerColor = containerColor ?: AppTheme.current.option
     val activeContentColor = when {
-        containerColor != null -> contentColor ?: AppTheme.colors.onPrimary
-        else -> AppTheme.colors.onOption
+        containerColor != null -> contentColor ?: AppTheme.current.onAccent
+        else -> AppTheme.current.onOption
     }
-    val backgroundColor = AppTheme.colors.background
+    val backgroundColor = AppTheme.current.background
     val border = if (isSimilarColor(activeContainerColor, backgroundColor)) {
-        BorderStroke(BorderWidth, AppTheme.colors.onBackground)
+        BorderStroke(BorderWidth, AppTheme.current.action)
     } else null
 
     Box(
@@ -120,7 +124,7 @@ fun FlagOptionButton(
         Text(
             text = country.name,
             color = activeContentColor,
-            style = AppTheme.typography.titleMedium,
+            style = TextStyle(fontFamily = AppTheme.current.fontFamily, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
             textAlign = TextAlign.Center,
         )
     }
