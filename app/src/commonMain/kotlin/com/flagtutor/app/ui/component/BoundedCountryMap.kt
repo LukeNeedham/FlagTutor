@@ -48,7 +48,7 @@ fun BoundedCountryMap(
                 Text(
                     text = "No map data",
                     style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                    color = AppTheme.current.colors.textSecondary,
+                    color = AppTheme.current.colors.text.secondary,
                 )
             }
         } else {

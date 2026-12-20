@@ -149,12 +149,12 @@ internal fun PickCountryNameGamePageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading flags…",
                             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.colors.textSecondary,
+                            color = AppTheme.current.colors.text.secondary,
                         )
                     }
                 }
@@ -171,7 +171,7 @@ internal fun PickCountryNameGamePageContent(
                         Text(
                             text = "Couldn't load flags. Please try again.",
                             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.colors.textSecondary,
+                            color = AppTheme.current.colors.text.secondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
@@ -621,8 +621,8 @@ private fun floodColorsFor(state: PickCountryNameGameUiState.Success): Pair<Colo
         state.colors[checkerboardColorOrder(state.colors)[correctIndex]]
     } else null
     return Pair(
-        extracted?.containerColor ?: AppTheme.current.colors.option,
-        extracted?.contentColor ?: AppTheme.current.colors.onOption,
+        extracted?.containerColor ?: AppTheme.current.colors.option.background,
+        extracted?.contentColor ?: AppTheme.current.colors.option.text,
     )
 }
 

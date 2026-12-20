@@ -114,12 +114,12 @@ internal fun CountriesOverviewPageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.colors.accent)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
                             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.colors.textSecondary,
+                            color = AppTheme.current.colors.text.secondary,
                         )
                     }
                 }
@@ -142,7 +142,7 @@ internal fun CountriesOverviewPageContent(
                         Text(
                             text = "Couldn't load countries.",
                             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                            color = AppTheme.current.colors.textSecondary,
+                            color = AppTheme.current.colors.text.secondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
                         Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
@@ -245,7 +245,7 @@ private fun CountryOverviewRow(
             Text(
                 text = country.name,
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.text.primary,
                 modifier = Modifier.weight(1f),
             )
             if (country.wikipediaUrl.isNotEmpty()) {
@@ -256,7 +256,7 @@ private fun CountryOverviewRow(
                     Icon(
                         imageVector = Icons.Filled.Info,
                         contentDescription = "More info",
-                        tint = AppTheme.current.colors.accent,
+                        tint = AppTheme.current.colors.accent.background,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -268,7 +268,7 @@ private fun CountryOverviewRow(
                 Icon(
                     imageVector = Icons.Filled.Place,
                     contentDescription = "Open in maps",
-                    tint = AppTheme.current.colors.accent,
+                    tint = AppTheme.current.colors.accent.background,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -279,7 +279,7 @@ private fun CountryOverviewRow(
                 Icon(
                     imageVector = Icons.Filled.PlayArrow,
                     contentDescription = "Open in game",
-                    tint = AppTheme.current.colors.accent,
+                    tint = AppTheme.current.colors.accent.background,
                     modifier = Modifier.size(20.dp),
                 )
             }
@@ -293,7 +293,7 @@ private fun CountryOverviewRow(
             Text(
                 text = country.flagSymbolism.orEmpty(),
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.4.sp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.text.primary,
                 maxLines = if (isExpanded) Int.MAX_VALUE else 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
@@ -315,7 +315,7 @@ private fun CountryOverviewRow(
             Text(
                 text = "No attempts yet",
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-                color = AppTheme.current.colors.textSecondary,
+                color = AppTheme.current.colors.text.secondary,
             )
         } else {
             Row(modifier = Modifier.fillMaxWidth()) {
@@ -336,12 +336,12 @@ private fun StatItem(label: String, value: String, modifier: Modifier = Modifier
         Text(
             text = value,
             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-            color = AppTheme.current.colors.text,
+            color = AppTheme.current.colors.text.primary,
         )
         Text(
             text = label,
             style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 11.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp),
-            color = AppTheme.current.colors.textSecondary,
+            color = AppTheme.current.colors.text.secondary,
         )
     }
 }

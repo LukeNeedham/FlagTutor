@@ -77,7 +77,7 @@ internal fun SettingsPageContent(
                 Text(
                     text = "Theme",
                     style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
-                    color = AppTheme.current.colors.text,
+                    color = AppTheme.current.colors.text.primary,
                 )
                 SingleChoiceSegmentedButtonRow {
                     ThemeMode.entries.forEachIndexed { index, mode ->

@@ -1,0 +1,10 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj234TYYkr7pnEE7WPzK",
+  "description": "Groups the colours of the app theme that belong together, as the Theme convention of ci-workflows asks (`docs/app-conventions.md`, *Theme*, see ci-workflows PR #118): as soon as two colours share a name prefix or are used for the same component, they are a nested group. Only names and nesting change, no value does.\n\n- `text` and `textSecondary` are `text.primary` and `text.secondary`; `accent` and `onAccent` are `accent.background` and `accent.text`; `option` and `onOption` are `option.background` and `option.text`; `correct` and `onCorrect` are `correct.background` and `correct.text`.\n- `background`, `action`, `failed`, `card`, `divider` and `logoBackground` have no partner and stay flat.\n- The groups are nested classes of `AppThemeValues.Colors` (`Text`, `Accent`, `Option`, `Correct`), built in `LightColors.kt` and `DarkColors.kt`. `ProvideAppDebugSettings` and every page read the new names.\n\nThe look should not change. The Kotlin was not compiled here, so the build on CI is the test.",
+  "testing": [
+    "Open each page of the app (Home, the game, Settings, Credits, the flag attempts page) and compare it with how it looked before: text, colours and rounded corners should be unchanged, in light and in dark.",
+    "Play a round and check that the answer options keep their fill, text and outline, a correct answer turns green and a wrong one shows the error colour.",
+    "Open the debug pages and check that the text is readable and the dividers show."
+  ]
+}

@@ -63,7 +63,7 @@ internal fun CreditsPageContent(
             Text(
                 text = "Country maps",
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
-                color = AppTheme.current.colors.text,
+                color = AppTheme.current.colors.text.primary,
             )
             Text(
                 text = "Each country's map image is sourced from its Wikipedia article and hosted on " +
@@ -71,14 +71,14 @@ internal fun CreditsPageContent(
                     "licensed under Creative Commons Attribution-ShareAlike or the GNU Free " +
                     "Documentation License.",
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.colors.textSecondary,
+                color = AppTheme.current.colors.text.secondary,
             )
             Text(
                 text = "For the author and full license of a specific map, open that country's " +
                     "Wikipedia page (available from its flag screen) and view the image's file " +
                     "description page.",
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
-                color = AppTheme.current.colors.textSecondary,
+                color = AppTheme.current.colors.text.secondary,
             )
             TextButton(onClick = { onLinkClick(COMMONS_LICENSING_URL) }) {
                 Text(

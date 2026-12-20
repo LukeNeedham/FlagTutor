@@ -73,10 +73,10 @@ fun FlagOptionButton(
     }
 
     val currentOnTouch by rememberUpdatedState(onTouch)
-    val activeContainerColor = containerColor ?: AppTheme.current.colors.option
+    val activeContainerColor = containerColor ?: AppTheme.current.colors.option.background
     val activeContentColor = when {
-        containerColor != null -> contentColor ?: AppTheme.current.colors.onAccent
-        else -> AppTheme.current.colors.onOption
+        containerColor != null -> contentColor ?: AppTheme.current.colors.accent.text
+        else -> AppTheme.current.colors.option.text
     }
     val backgroundColor = AppTheme.current.colors.background
     val border = if (isSimilarColor(activeContainerColor, backgroundColor)) {
