@@ -23,27 +23,47 @@ data class AppThemeValues(
         val background: Color,
         /** The fill of the main action buttons, the text of the text buttons, and the outline of an answer option. */
         val action: Color,
-        /** Default body text. */
-        val text: Color,
-        /** De-emphasised text and icons. */
-        val textSecondary: Color,
-        /** Brand accent, e.g. progress indicators and highlighted icons. */
-        val accent: Color,
-        /** Content on a filled button or option. */
-        val onAccent: Color,
-        /** Default fill of an answer option, and the content on it. */
-        val option: Color,
-        val onOption: Color,
-        /** Fill of the correct answer, and the content on it. */
-        val correct: Color,
-        val onCorrect: Color,
+        val text: Text,
+        val accent: Accent,
+        val option: Option,
+        val correct: Correct,
         /** A wrong answer, and error icons. */
         val failed: Color,
         /** Fill of raised cards. */
         val card: Color,
         val divider: Color,
         val logoBackground: Color,
-    )
+    ) {
+        @Immutable
+        data class Text(
+            /** Default body text. */
+            val primary: Color,
+            /** De-emphasised text and icons. */
+            val secondary: Color,
+        )
+
+        @Immutable
+        data class Accent(
+            /** Brand accent, e.g. progress indicators and highlighted icons. */
+            val background: Color,
+            /** Content on a filled button or option. */
+            val text: Color,
+        )
+
+        @Immutable
+        data class Option(
+            /** Default fill of an answer option, and the content on it. */
+            val background: Color,
+            val text: Color,
+        )
+
+        @Immutable
+        data class Correct(
+            /** Fill of the correct answer, and the content on it. */
+            val background: Color,
+            val text: Color,
+        )
+    }
 
     /**
      * Every typeface the app uses, read as `AppTheme.current.typefaces`. A typeface is named for what it is used for, without `font` or `family`

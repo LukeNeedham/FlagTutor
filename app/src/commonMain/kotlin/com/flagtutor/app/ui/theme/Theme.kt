@@ -52,19 +52,19 @@ fun AppTheme(
 private fun AppThemeValues.Colors.toMaterialColorScheme(dark: Boolean): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
-        primary = accent,
-        onPrimary = onAccent,
-        secondaryContainer = option,
-        onSecondaryContainer = onOption,
-        tertiary = correct,
-        onTertiary = onCorrect,
+        primary = accent.background,
+        onPrimary = accent.text,
+        secondaryContainer = option.background,
+        onSecondaryContainer = option.text,
+        tertiary = correct.background,
+        onTertiary = correct.text,
         error = failed,
         background = background,
-        onBackground = text,
+        onBackground = text.primary,
         surface = background,
-        onSurface = text,
+        onSurface = text.primary,
         surfaceVariant = card,
-        onSurfaceVariant = textSecondary,
+        onSurfaceVariant = text.secondary,
         outlineVariant = divider,
     )
 }

@@ -64,14 +64,14 @@ internal fun HomePageContent(
                 Text(
                     text = title,
                     style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
-                    color = AppTheme.current.colors.text,
+                    color = AppTheme.current.colors.text.primary,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = subtitle,
                     style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, letterSpacing = 0.5.sp),
-                    color = AppTheme.current.colors.textSecondary,
+                    color = AppTheme.current.colors.text.secondary,
                     textAlign = TextAlign.Center,
                 )
             }
