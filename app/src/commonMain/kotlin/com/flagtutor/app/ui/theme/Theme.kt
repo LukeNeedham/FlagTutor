@@ -40,7 +40,7 @@ fun AppTheme(
     CompositionLocalProvider(LocalAppTheme provides values) {
         // Material components read MaterialTheme internally for their defaults (ripple, text selection,
         // etc.). Feed it from AppTheme so they stay consistent; app code must not read it directly.
-        @Suppress("NoMaterialTheme")
+        // lint:ignore no-material-theme: the one place Material is set up from AppTheme
         androidx.compose.material3.MaterialTheme(
             colorScheme = values.colors.toMaterialColorScheme(darkTheme),
             shapes = MaterialShapes,
