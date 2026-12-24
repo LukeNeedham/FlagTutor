@@ -106,7 +106,7 @@ shared library `com.lukeneedham:common` (source in `LukeNeedham/ci-workflows`, `
   (`AppDebugPage`, shown by `Route.AppDebug`, shown by `ui/navigation/Router.kt`), which has a button that opens the library's
   page (`Route.Debug`); `Route.Logs` and `Route.Crashes` show the library's `LogsPage` / `CrashesPage`. Add new app-specific
   debug tools to `AppDebugPage`, never to the library's page.
-- The animation speed is saved by the library and only applied when `isDebugBuild`. `ProvideDebugSettings` (in `App.kt`) is the
+- The animation speed is saved by the library and only applied when `isDebugBuild`. `DebugRoot` (in `App.kt`) is the
   library's single provider of debug composition locals: keep the whole UI inside it (every app does), and read settings through
   `LocalDebugSettings` / `LocalAnimationSpeed`. The app has no animation provider of its own.
 
