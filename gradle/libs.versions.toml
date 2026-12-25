@@ -11,7 +11,7 @@ room = "2.8.5"
 datastore = "1.1.7"
 sqlite = "2.6.2"
 ksp = "2.3.12"
-common = "3.1.1"
+common = "4.0.0"
 
 [libraries]
 compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-plugin" }
