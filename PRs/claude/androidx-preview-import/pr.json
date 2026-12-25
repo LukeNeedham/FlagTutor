@@ -5,5 +5,6 @@
   "testing": [
     "Open the app and go through its screens: they look and work as before.",
     "Read the *Preview changes* section of this PR's description: every `@Preview` of the app is listed as new or unchanged (the previews were not rendered before this change)."
-  ]
+  ],
+  "automerge": true
 }
