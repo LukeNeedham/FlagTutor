@@ -1,0 +1,10 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj25gbyFVycjvikdpnBv",
+  "description": "Every `@Preview` of the app now uses `androidx.compose.ui.tooling.preview.Preview`, and the app depends on `libs.compose.ui.tooling.preview` (`org.jetbrains.compose.ui:ui-tooling-preview`, in the version catalog) instead of the `compose.components.uiToolingPreview` accessor.\n\nThe accessor gives the deprecated JetBrains `@Preview`, a different annotation class that the render of every preview in CI does not find: the previews that used it were never rendered or compared with `main`, and nothing failed. The new `preview-import` and `no-preview-accessor` rules of the conventions check fail the PR on both (`docs/previews.md` in `LukeNeedham/ci-workflows`). No behaviour of the app changes.",
+  "testing": [
+    "Open the app and go through its screens: they look and work as before.",
+    "Read the *Preview changes* section of this PR's description: every `@Preview` of the app is listed as new or unchanged (the previews were not rendered before this change)."
+  ],
+  "automerge": true
+}

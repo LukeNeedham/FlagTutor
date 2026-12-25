@@ -2,7 +2,7 @@ package com.flagtutor.app.ui.feature.debug
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.flagtutor.app.ui.theme.AppTheme
-import org.jetbrains.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
