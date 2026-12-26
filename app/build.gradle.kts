@@ -47,6 +47,8 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.room.ktx)
             implementation(libs.datastore.preferences)
+            // The UI tests' dependencies need this version; the app's own runtime must not pin an older one.
+            implementation(libs.androidx.concurrent.futures)
         }
         // Room has no web support, so the persistence code lives in this source set, shared only
         // by Android and iOS; the web target supplies its own FlagAttemptRepository.

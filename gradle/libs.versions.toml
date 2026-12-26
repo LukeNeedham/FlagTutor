@@ -9,6 +9,7 @@ lifecycle = "2.10.0"
 kotlinxSerialization = "1.10.0"
 room = "2.8.5"
 datastore = "1.1.7"
+concurrentFutures = "1.2.0"
 sqlite = "2.6.2"
 ksp = "2.3.12"
 common = "4.1.0"
@@ -28,6 +29,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+androidx-concurrent-futures = { module = "androidx.concurrent:concurrent-futures", version.ref = "concurrentFutures" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 [plugins]
