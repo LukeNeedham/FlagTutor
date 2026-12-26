@@ -12,3 +12,5 @@ fun initDebugKit() {
     DebugKit.init(DebugKitConfig(enabled = isDebugBuild))
     Logger.i("App started")
 }
+
+// CI timing experiment, never merged.
