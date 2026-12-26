@@ -1,0 +1,8 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj27DS9Nnjh53DUyQ7St",
+  "description": "An experiment, never to be merged: this PR's caller runs the CI workflows of the ci-workflows branch `claude/zen-mayer-5f62a7-experiment` (the PR build with one shared Gradle daemon, LukeNeedham/ci-workflows#172) so that the time of its build job can be compared with the usual one. It will be closed when the comparison is done.",
+  "testing": [
+    "Nothing to test by hand: this PR is a CI timing experiment and is closed without merging."
+  ]
+}
