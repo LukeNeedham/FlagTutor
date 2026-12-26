@@ -86,9 +86,10 @@ android {
     defaultConfig {
         applicationId = "com.flagtutor.app"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures {
         buildConfig = true
@@ -123,6 +124,7 @@ android {
 }
 
 dependencies {
+    androidTestImplementation(libs.common.uitest)
     add("kspAndroid", libs.room.compiler)
     add("kspIosArm64", libs.room.compiler)
     add("kspIosSimulatorArm64", libs.room.compiler)

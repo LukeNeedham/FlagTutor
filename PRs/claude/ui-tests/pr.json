@@ -1,0 +1,15 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj26H87qqdxJaJLo62MQ",
+  "description": "Adopts the emulator UI tests and demo videos of `common-uitest` (common 4.1.0).\n\n- `common-uitest` added to the catalog and to `androidTestImplementation`, `AndroidJUnitRunner` set, `targetSdk` raised to 36.\n- Tags (`HomePageTags`, `PickCountryNameGamePageTags`, `CreditsPageTags`) on the page content composables.\n- Flow tests: start a game, leave the game, read the credits. The game's correct answer is random, so the tests do not answer a question.\n- `demos` lists all three tests to record.",
+  "testing": [
+    "Open the app and tap Guess Country: a flag and four answer options show.",
+    "Tap the close button in the game: the home page shows again.",
+    "Tap Credits, then the back arrow: the credits page opens and closes."
+  ],
+  "demos": [
+    "com.flagtutor.app.uitest.flows.GameFlowTest#startGameShowsFlagAndOptions",
+    "com.flagtutor.app.uitest.flows.GameFlowTest#closeGameReturnsHome",
+    "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits"
+  ]
+}

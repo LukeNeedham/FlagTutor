@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.credits
 
+import com.lukeneedham.common.uitag.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -38,7 +39,7 @@ internal fun CreditsPageContent(
             TopAppBar(
                 title = { Text("Credits") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBackClick, modifier = Modifier.testTag(CreditsPageTags.backButton)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
@@ -62,6 +63,7 @@ internal fun CreditsPageContent(
         ) {
             Text(
                 text = "Country maps",
+                modifier = Modifier.testTag(CreditsPageTags.mapsHeading),
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
                 color = AppTheme.current.colors.text.primary,
             )

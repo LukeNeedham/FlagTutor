@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.pickcountrynamegame
 
+import com.lukeneedham.common.uitag.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.flagtutor.app.ui.theme.AppTheme
@@ -283,6 +284,7 @@ internal fun PickCountryNameGamePageContent(
                                         contentDescription = null,
                                         contentScale = ContentScale.Fit,
                                         modifier = Modifier
+                                            .testTag(PickCountryNameGamePageTags.flag)
                                             .width(flagWidth)
                                             .aspectRatio(bitmapAspectRatio),
                                     )
@@ -479,7 +481,8 @@ internal fun PickCountryNameGamePageContent(
                                                                                     shape = gridShapes[rowIndex][colIndex],
                                                                                     containerColor = extractedColor?.containerColor,
                                                                                     contentColor = extractedColor?.contentColor,
-                                                                                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                                                                                    modifier = Modifier.weight(1f).fillMaxHeight()
+                                                                                    .testTag(PickCountryNameGamePageTags.optionButton((rowIndex * 2 + colIndex + 1).toString())),
                                                                                 )
                                                                             }
                                                                         }
@@ -530,6 +533,7 @@ internal fun PickCountryNameGamePageContent(
                                     ),
                                     contentPadding = PaddingValues(horizontal = 32.dp, vertical = 16.dp),
                                     modifier = Modifier
+                                        .testTag(PickCountryNameGamePageTags.nextButton)
                                         .fillMaxWidth()
                                         .height(NextButtonHeight),
                                 ) {
@@ -553,6 +557,7 @@ internal fun PickCountryNameGamePageContent(
             IconButton(
                 onClick = onBackClick,
                 modifier = Modifier
+                    .testTag(PickCountryNameGamePageTags.closeButton)
                     .align(Alignment.TopStart)
                     .padding(start = CloseButtonInset, top = CloseButtonInset),
             ) {
