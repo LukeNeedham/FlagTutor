@@ -12,7 +12,7 @@ datastore = "1.1.7"
 concurrentFutures = "1.2.0"
 sqlite = "2.6.2"
 ksp = "2.3.12"
-common = "4.1.0"
+common = "4.1.2"
 
 [libraries]
 compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-plugin" }
