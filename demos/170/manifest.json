@@ -1,7 +1,7 @@
 {
   "version": 1,
   "pr": 170,
-  "commit": "cc7cc0154fcf112af559333836335b5e8fbc0886",
+  "commit": "5a5ae78c6ce6c2f60465eaae9bdaf3a490afb34b",
   "repo": "LukeNeedham/FlagTutor",
   "clips": [
     {
@@ -9,24 +9,32 @@
       "testId": "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits",
       "demo": "Read the credits",
       "file": "CreditsFlowTest.openAndCloseCredits/read-the-credits.mp4",
-      "durationSec": 8.2,
+      "durationSec": 6.9,
       "captions": 4
     },
     {
-      "test": "GameFlowTest.closeGameReturnsHome",
-      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#closeGameReturnsHome",
-      "demo": "Leave the game",
-      "file": "GameFlowTest.closeGameReturnsHome/leave-the-game.mp4",
-      "durationSec": 4.87,
-      "captions": 2
+      "test": "GameFlowTest.answerCorrectlyShowsFlagInfo",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#answerCorrectlyShowsFlagInfo",
+      "demo": "Answer a flag correctly",
+      "file": "GameFlowTest.answerCorrectlyShowsFlagInfo/answer-a-flag-correctly.mp4",
+      "durationSec": 15.6,
+      "captions": 9
     },
     {
-      "test": "GameFlowTest.startGameShowsFlagAndOptions",
-      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#startGameShowsFlagAndOptions",
-      "demo": "Start a game",
-      "file": "GameFlowTest.startGameShowsFlagAndOptions/start-a-game.mp4",
-      "durationSec": 5.67,
-      "captions": 3
+      "test": "GameFlowTest.answerWrongThenRight",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#answerWrongThenRight",
+      "demo": "Answer wrong, then right",
+      "file": "GameFlowTest.answerWrongThenRight/answer-wrong-then-right.mp4",
+      "durationSec": 13.4,
+      "captions": 8
+    },
+    {
+      "test": "GameFlowTest.startAndLeaveGame",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#startAndLeaveGame",
+      "demo": "Start a game and leave it",
+      "file": "GameFlowTest.startAndLeaveGame/start-a-game-and-leave-it.mp4",
+      "durationSec": 7.2,
+      "captions": 4
     }
   ]
 }
