@@ -14,18 +14,36 @@ class GameFlowTest {
     val ui = UiTestRule(MainActivity::class)
 
     @Test
-    fun startGameShowsFlagAndOptions() = ui.scenario {
-        demo("Start a game") {
-            tap(HomePageTags.guessCountryButton)
-            see(PickCountryNameGamePageTags.flag)
-            see(PickCountryNameGamePageItems.firstOption)
+    fun answerCorrectlyShowsFlagInfo() = ui.scenario {
+        demo("Answer a flag correctly") {
+            perform(HomeFlowRoutines.openGame)
+            tap(PickCountryNameGamePageTags.correctOption)
+            see(PickCountryNameGamePageTags.answerName)
+            see(PickCountryNameGamePageTags.answerMeaning)
+            tap(PickCountryNameGamePageItems.mapPageDot)
+            see(PickCountryNameGamePageTags.answerMap)
+            tap(PickCountryNameGamePageItems.meaningPageDot)
+            see(PickCountryNameGamePageTags.answerMeaning)
         }
     }
 
     @Test
-    fun closeGameReturnsHome() = ui.scenario {
-        perform(HomeFlowRoutines.openGame)
-        demo("Leave the game") {
+    fun answerWrongThenRight() = ui.scenario {
+        demo("Answer wrong, then right") {
+            perform(HomeFlowRoutines.openGame)
+            tap(PickCountryNameGamePageItems.firstWrongOption)
+            note("A wrong answer fades away")
+            tap(PickCountryNameGamePageTags.correctOption)
+            see(PickCountryNameGamePageTags.answerName)
+            tap(PickCountryNameGamePageTags.nextButton)
+            see(PickCountryNameGamePageTags.flag)
+        }
+    }
+
+    @Test
+    fun startAndLeaveGame() = ui.scenario {
+        demo("Start a game and leave it") {
+            perform(HomeFlowRoutines.openGame)
             tap(PickCountryNameGamePageTags.closeButton)
             see(HomePageTags.guessCountryButton)
         }
