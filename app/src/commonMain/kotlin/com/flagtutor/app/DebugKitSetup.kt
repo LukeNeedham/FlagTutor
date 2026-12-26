@@ -13,4 +13,4 @@ fun initDebugKit() {
     Logger.i("App started")
 }
 
-// CI timing experiment, never merged.
+// CI timing experiment, never merged (B2).
