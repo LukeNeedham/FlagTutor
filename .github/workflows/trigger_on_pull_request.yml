@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   android:
-    uses: LukeNeedham/ci-workflows/.github/workflows/android_pr.yml@main
+    uses: LukeNeedham/ci-workflows/.github/workflows/android_pr.yml@claude/zen-mayer-5f62a7-experiment
     with:
       stack: kmp
     secrets: inherit
