@@ -1,0 +1,8 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj26H87qqdxJaJLo62MQ",
+  "description": "Removes the `androidx.concurrent:concurrent-futures` 1.2.0 dependency that was added to make the UI tests resolve.\n\nIt was only needed because `common-uitest` 4.1.0 pulled in `androidx.test.ext:junit`, which needed a newer concurrent-futures than the app's runtime. `common-uitest` 4.1.2 no longer depends on it, so the app does not have to pin the version. The `ui-tests` suite resolves its dependencies in CI, which is the check that this works.",
+  "testing": [
+    "Open the app and check that it starts and works as before."
+  ]
+}
