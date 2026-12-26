@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "pr": 170,
+  "commit": "637260633d3d5921d7bbaeeefeca47cec196a3e9",
+  "repo": "LukeNeedham/FlagTutor",
+  "clips": [
+    {
+      "test": "CreditsFlowTest.openAndCloseCredits",
+      "testId": "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits",
+      "demo": "Read the credits",
+      "file": "CreditsFlowTest.openAndCloseCredits/read-the-credits.mp4",
+      "durationSec": 4.1,
+      "captions": 4
+    },
+    {
+      "test": "GameFlowTest.closeGameReturnsHome",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#closeGameReturnsHome",
+      "demo": "Leave the game",
+      "file": "GameFlowTest.closeGameReturnsHome/leave-the-game.mp4",
+      "durationSec": 2.2,
+      "captions": 2
+    },
+    {
+      "test": "GameFlowTest.startGameShowsFlagAndOptions",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#startGameShowsFlagAndOptions",
+      "demo": "Start a game",
+      "file": "GameFlowTest.startGameShowsFlagAndOptions/start-a-game.mp4",
+      "durationSec": 3.8,
+      "captions": 3
+    }
+  ]
+}
