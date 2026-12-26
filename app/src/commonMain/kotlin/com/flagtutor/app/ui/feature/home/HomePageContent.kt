@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.home
 
+import com.lukeneedham.common.uitag.testTag
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -78,7 +79,7 @@ internal fun HomePageContent(
 
             Button(
                 onClick = onGuessCountryClick,
-                modifier = Modifier.fillMaxWidth().height(56.dp),
+                modifier = Modifier.fillMaxWidth().height(56.dp).testTag(HomePageTags.guessCountryButton),
                 shape = RoundedCornerShape(24.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AppTheme.current.colors.action,
@@ -94,6 +95,7 @@ internal fun HomePageContent(
             TextButton(
                 onClick = onSettingsClick,
                 modifier = Modifier
+                    .testTag(HomePageTags.settingsButton)
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),
@@ -107,6 +109,7 @@ internal fun HomePageContent(
             TextButton(
                 onClick = onCreditsClick,
                 modifier = Modifier
+                    .testTag(HomePageTags.creditsButton)
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),

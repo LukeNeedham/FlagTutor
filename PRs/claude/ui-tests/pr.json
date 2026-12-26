@@ -1,0 +1,18 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj26H87qqdxJaJLo62MQ",
+  "description": "Adopts the emulator UI tests and demo videos of `common-uitest`.\n\n- `common-uitest` added to the catalog and to `androidTestImplementation`, `AndroidJUnitRunner` set, `targetSdk` raised to 36.\n- Tags (`HomePageTags`, `PickCountryNameGamePageTags`, `CreditsPageTags`) on the page content composables. The game's options are tagged as the correct one and the wrong ones (numbered), so tests can answer a random question either way.\n- Flow tests: answer a flag correctly and read its meaning and map, answer wrong then right and go to the next flag, start and leave a game, read the credits.\n- `demos` lists all four tests to record.",
+  "testing": [
+    "Open the app and tap Guess Country: a flag and four answer options show.",
+    "Pick the correct country: the answer panel shows the country name and what the flag means, and the dots switch to the country map and back.",
+    "Pick a wrong country first: it fades away. Then pick the correct one and tap Next: a new flag shows.",
+    "Tap the close button in the game: the home page shows again.",
+    "Tap Credits, then the back arrow: the credits page opens and closes."
+  ],
+  "demos": [
+    "com.flagtutor.app.uitest.flows.GameFlowTest#answerCorrectlyShowsFlagInfo",
+    "com.flagtutor.app.uitest.flows.GameFlowTest#answerWrongThenRight",
+    "com.flagtutor.app.uitest.flows.GameFlowTest#startAndLeaveGame",
+    "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits"
+  ]
+}

@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.pickcountrynamegame
 
+import com.lukeneedham.common.uitag.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.flagtutor.app.ui.theme.AppTheme
@@ -283,6 +284,7 @@ internal fun PickCountryNameGamePageContent(
                                         contentDescription = null,
                                         contentScale = ContentScale.Fit,
                                         modifier = Modifier
+                                            .testTag(PickCountryNameGamePageTags.flag)
                                             .width(flagWidth)
                                             .aspectRatio(bitmapAspectRatio),
                                     )
@@ -334,7 +336,7 @@ internal fun PickCountryNameGamePageContent(
                                                                 minFontSize = 12.sp,
                                                                 maxFontSize = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 32.sp, lineHeight = 40.sp).fontSize,
                                                             ),
-                                                            modifier = Modifier.weight(1f),
+                                                            modifier = Modifier.weight(1f).testTag(PickCountryNameGamePageTags.answerName),
                                                         )
                                                         AnswerActionButton(
                                                             icon = Icons.Filled.LocationOn,
@@ -376,6 +378,7 @@ internal fun PickCountryNameGamePageContent(
                                                                 color = textColor,
                                                                 // Scrolls within the pager's height, so long text stays clear of the page indicator.
                                                                 modifier = Modifier
+                                                                    .testTag(PickCountryNameGamePageTags.answerMeaning)
                                                                     .fillMaxSize()
                                                                     .padding(horizontal = AnswerPanelContentPadding)
                                                                     .padding(bottom = MapPageIndicatorGap)
@@ -387,6 +390,7 @@ internal fun PickCountryNameGamePageContent(
                                                                     bitmap = state.mapImage,
                                                                     // Bounded by the pager's height, less the gap above the page indicator.
                                                                     modifier = Modifier
+                                                                        .testTag(PickCountryNameGamePageTags.answerMap)
                                                                         .fillMaxSize()
                                                                         .padding(horizontal = AnswerPanelContentPadding)
                                                                         .padding(bottom = MapPageIndicatorGap),
@@ -467,6 +471,9 @@ internal fun PickCountryNameGamePageContent(
                                                                                 buttonColors[colorIndex]
                                                                             } else null
 
+                                                                            val isCorrectOption = country.alpha2Code == state.flag.alpha2Code
+                                                                            // The wrong options are numbered 1 to 3 in the order they are shown, so a test can pick one.
+                                                                            val wrongOptionNumber = state.options.filter { it.alpha2Code != state.flag.alpha2Code }.indexOfFirst { it.alpha2Code == country.alpha2Code } + 1
                                                                             key(country.alpha2Code) {
                                                                                 FlagOptionButton(
                                                                                     country = country,
@@ -479,7 +486,11 @@ internal fun PickCountryNameGamePageContent(
                                                                                     shape = gridShapes[rowIndex][colIndex],
                                                                                     containerColor = extractedColor?.containerColor,
                                                                                     contentColor = extractedColor?.contentColor,
-                                                                                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                                                                                    modifier = Modifier.weight(1f).fillMaxHeight()
+                                                                                    .testTag(
+                                                                                        if (isCorrectOption) PickCountryNameGamePageTags.correctOption
+                                                                                        else PickCountryNameGamePageTags.wrongOption(wrongOptionNumber.toString()),
+                                                                                    ),
                                                                                 )
                                                                             }
                                                                         }
@@ -530,6 +541,7 @@ internal fun PickCountryNameGamePageContent(
                                     ),
                                     contentPadding = PaddingValues(horizontal = 32.dp, vertical = 16.dp),
                                     modifier = Modifier
+                                        .testTag(PickCountryNameGamePageTags.nextButton)
                                         .fillMaxWidth()
                                         .height(NextButtonHeight),
                                 ) {
@@ -553,6 +565,7 @@ internal fun PickCountryNameGamePageContent(
             IconButton(
                 onClick = onBackClick,
                 modifier = Modifier
+                    .testTag(PickCountryNameGamePageTags.closeButton)
                     .align(Alignment.TopStart)
                     .padding(start = CloseButtonInset, top = CloseButtonInset),
             ) {
@@ -575,6 +588,7 @@ private fun PageIndicator(
         repeat(pageCount) { page ->
             Box(
                 modifier = Modifier
+                    .testTag(PickCountryNameGamePageTags.answerPageDot((page + 1).toString()))
                     .size(PageIndicatorTouchSize)
                     .clip(CircleShape)
                     .clickable { onPageClick(page) },
