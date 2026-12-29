@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.settings
 
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -27,7 +28,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,21 +45,21 @@ internal fun SettingsPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings") },
+                title = { Text("Settings", color = AppTheme.current.colors.text.primary) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBackClick, colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                            tint = AppTheme.current.colors.text.primary,
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.topAppBar(),
             )
         },
         containerColor = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -85,11 +85,13 @@ internal fun SettingsPageContent(
                             selected = mode == themeMode,
                             onClick = { onThemeModeSelected(mode) },
                             shape = SegmentedButtonDefaults.itemShape(index, ThemeMode.entries.size),
+                            colors = AppComponentColors.segmentedButton(),
                             icon = {},
                         ) {
                             Icon(
                                 imageVector = mode.icon(),
                                 contentDescription = mode.label,
+                                tint = if (mode == themeMode) AppTheme.current.colors.option.text else AppTheme.current.colors.text.primary,
                             )
                         }
                     }

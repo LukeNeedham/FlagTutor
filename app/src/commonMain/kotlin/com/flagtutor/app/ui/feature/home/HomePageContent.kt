@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.home
 
+import com.flagtutor.app.ui.theme.AppComponentColors
 import com.lukeneedham.common.uitag.testTag
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.TextStyle
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -46,6 +46,7 @@ internal fun HomePageContent(
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) {
         Column(
             modifier = Modifier
@@ -81,15 +82,12 @@ internal fun HomePageContent(
                 onClick = onGuessCountryClick,
                 modifier = Modifier.fillMaxWidth().height(56.dp).testTag(HomePageTags.guessCountryButton),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = AppTheme.current.colors.action,
-                    contentColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.button(container = AppTheme.current.colors.action, content = AppTheme.current.colors.background),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
             ) {
-                Icon(imageVector = Icons.Filled.Public, contentDescription = null)
+                Icon(imageVector = Icons.Filled.Public, contentDescription = null, tint = AppTheme.current.colors.background)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Guess Country", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Guess Country", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp), color = AppTheme.current.colors.background)
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -99,11 +97,11 @@ internal fun HomePageContent(
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
+                colors = AppComponentColors.textButton(AppTheme.current.colors.action),
             ) {
-                Icon(imageVector = Icons.Filled.Settings, contentDescription = null)
+                Icon(imageVector = Icons.Filled.Settings, contentDescription = null, tint = AppTheme.current.colors.action)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Settings", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Settings", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp), color = AppTheme.current.colors.action)
             }
             Spacer(modifier = Modifier.height(12.dp))
             TextButton(
@@ -113,11 +111,11 @@ internal fun HomePageContent(
                     .fillMaxWidth()
                     .height(48.dp),
                 shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
+                colors = AppComponentColors.textButton(AppTheme.current.colors.action),
             ) {
-                Icon(imageVector = Icons.Filled.Info, contentDescription = null)
+                Icon(imageVector = Icons.Filled.Info, contentDescription = null, tint = AppTheme.current.colors.action)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "Credits", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                Text(text = "Credits", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp), color = AppTheme.current.colors.action)
             }
             if (onDebugClick != null) {
                 Spacer(modifier = Modifier.height(12.dp))
@@ -127,11 +125,11 @@ internal fun HomePageContent(
                         .fillMaxWidth()
                         .height(48.dp),
                     shape = RoundedCornerShape(24.dp),
-                    colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.current.colors.action),
+                    colors = AppComponentColors.textButton(AppTheme.current.colors.action),
                 ) {
-                    Icon(imageVector = Icons.Filled.Build, contentDescription = null)
+                    Icon(imageVector = Icons.Filled.Build, contentDescription = null, tint = AppTheme.current.colors.action)
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Debug", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp))
+                    Text(text = "Debug", style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp), color = AppTheme.current.colors.action)
                 }
             }
         }

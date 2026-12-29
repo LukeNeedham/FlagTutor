@@ -32,6 +32,8 @@ data class AppThemeValues(
         /** Fill of raised cards. */
         val card: Color,
         val divider: Color,
+        /** Outline of a form control, e.g. the segmented theme picker. */
+        val controlBorder: Color,
         val logoBackground: Color,
     ) {
         @Immutable

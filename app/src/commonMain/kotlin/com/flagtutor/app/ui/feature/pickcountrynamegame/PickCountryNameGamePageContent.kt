@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.pickcountrynamegame
 
+import com.flagtutor.app.ui.theme.AppComponentColors
 import com.lukeneedham.common.uitag.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -47,7 +48,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -140,6 +140,7 @@ internal fun PickCountryNameGamePageContent(
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxSize().padding(top = FlagTopMargin)) {
@@ -150,7 +151,7 @@ internal fun PickCountryNameGamePageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background, trackColor = Color.Transparent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading flags…",
@@ -175,10 +176,14 @@ internal fun PickCountryNameGamePageContent(
                             color = AppTheme.current.colors.text.secondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
-                            Icon(imageVector = Icons.Filled.Refresh, contentDescription = null)
+                        Button(
+                            onClick = onRetry,
+                            shape = RoundedCornerShape(24.dp),
+                            colors = AppComponentColors.button(),
+                        ) {
+                            Icon(imageVector = Icons.Filled.Refresh, contentDescription = null, tint = AppTheme.current.colors.accent.text)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Retry")
+                            Text("Retry", color = AppTheme.current.colors.accent.text)
                         }
                     }
                 }
@@ -535,9 +540,9 @@ internal fun PickCountryNameGamePageContent(
                                         bottomStart = AnswerPanelCornerRadius - NextButtonMargin,
                                         bottomEnd = AnswerPanelCornerRadius - NextButtonMargin,
                                     ),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = nextButtonColors.second,
-                                        contentColor = nextButtonColors.first,
+                                    colors = AppComponentColors.button(
+                                        container = nextButtonColors.second,
+                                        content = nextButtonColors.first,
                                     ),
                                     contentPadding = PaddingValues(horizontal = 32.dp, vertical = 16.dp),
                                     modifier = Modifier
@@ -548,11 +553,13 @@ internal fun PickCountryNameGamePageContent(
                                     Text(
                                         text = "Next",
                                         style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.15.sp),
+                                        color = nextButtonColors.first,
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
+                                        tint = nextButtonColors.first,
                                     )
                                 }
                             }
@@ -564,12 +571,13 @@ internal fun PickCountryNameGamePageContent(
             // On the same row as the flag, which is centred between this button and an equal gap on the right.
             IconButton(
                 onClick = onBackClick,
+                colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary),
                 modifier = Modifier
                     .testTag(PickCountryNameGamePageTags.closeButton)
                     .align(Alignment.TopStart)
                     .padding(start = CloseButtonInset, top = CloseButtonInset),
             ) {
-                Icon(imageVector = Icons.Filled.Close, contentDescription = "Close")
+                Icon(imageVector = Icons.Filled.Close, contentDescription = "Close", tint = AppTheme.current.colors.text.primary)
             }
         }
     }
@@ -618,6 +626,7 @@ private fun AnswerActionButton(
 ) {
     IconButton(
         onClick = onClick,
+        colors = AppComponentColors.iconButton(tint),
         modifier = Modifier
             .size(AnswerActionButtonSize)
             .clip(CircleShape)

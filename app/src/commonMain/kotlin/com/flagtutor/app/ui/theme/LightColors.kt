@@ -24,5 +24,6 @@ internal val LightColors = AppThemeValues.Colors(
     failed = LightFailed,
     card = LightCard,
     divider = LightDivider,
+    controlBorder = LightControlBorder,
     logoBackground = LightLogoBackground,
 )

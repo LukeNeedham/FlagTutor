@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.component
 
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -159,6 +160,7 @@ actual fun SearchField(
         if (value.isNotEmpty()) {
             IconButton(
                 onClick = { onValueChange("") },
+                colors = AppComponentColors.iconButton(AppTheme.current.colors.text.secondary),
                 modifier = Modifier
                     .size(32.dp)
                     .onGloballyPositioned { clearButtonBounds = it.boundsInWindow() },

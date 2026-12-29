@@ -1,5 +1,7 @@
 package com.flagtutor.app.ui.feature.flagattempts
 
+import androidx.compose.ui.graphics.Color
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -24,7 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,21 +43,21 @@ internal fun FlagAttemptsPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Flag Attempts (${attempts.size})") },
+                title = { Text("Flag Attempts (${attempts.size})", color = AppTheme.current.colors.text.primary) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBackClick, colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                            tint = AppTheme.current.colors.text.primary,
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.topAppBar(),
             )
         },
         containerColor = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) { innerPadding ->
         when {
             isLoading -> {
@@ -64,7 +65,7 @@ internal fun FlagAttemptsPageContent(
                     modifier = Modifier.fillMaxSize().padding(innerPadding),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = AppTheme.current.colors.accent.background)
+                    CircularProgressIndicator(color = AppTheme.current.colors.accent.background, trackColor = Color.Transparent)
                 }
             }
 

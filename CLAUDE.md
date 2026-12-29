@@ -138,8 +138,9 @@ shared library `com.lukeneedham:common` (source in `LukeNeedham/ci-workflows`, `
   for a new meaning, even if its value repeats another's. The theme holds colours and the typeface (`AppTheme.current.typefaces.body`, nested class `AppThemeValues.Typefaces`, named for their use) only,
   as the convention says (`docs/app-conventions.md` in `LukeNeedham/ci-workflows`): **no text-style scale and no shapes in the theme**. Each
   `Text` sets its own `TextStyle` (font family from the theme, size, line height and weight inline), and a shape is a `RoundedCornerShape(...)`
-  where it is used. Never reference `MaterialTheme` in app code; it is only populated from `AppTheme` in `Theme.kt` (one line, `@Suppress("NoMaterialTheme")`)
-  so Material components pick up matching defaults. Define raw
+  where it is used. There is no `MaterialTheme` anywhere: give every Material component (`Text` and `Icon`
+  included) its colours explicitly, through `AppComponentColors` (`ui/theme/AppComponentColors.kt`) for those with a colour set.
+  `AppTheme` provides the content colour, default text style, ripple and text selection colours as composition locals. Define raw
   values only in `ui/theme/Color.kt`, with a light and a dark variant, and check contrast in both themes.
 - Exceptions: colours that are data rather than styling (per-flag colours from `FlagColorDataSource`)
   and the Android launcher icon resources.

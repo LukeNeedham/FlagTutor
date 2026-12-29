@@ -1,0 +1,19 @@
+{
+  "type": "llm",
+  "session": "https://claude.ai/code/session_011Hqj25hQLmXaJawG1CsdxQ",
+  "description": "Moves away from the Material defaults (wishlist item, removed here). The app should look the same.\n\n- `toMaterialColorScheme`, `MaterialShapes` and the `MaterialTheme` wrapper are deleted.\n- `AppTheme` now provides the content colour, default text style, ripple and text selection colours as composition locals.\n- Every Material component gets its colours explicitly, mostly through the new `AppComponentColors`.\n- One new theme colour, `controlBorder`, for the theme picker's outline. It has the value Material used before.",
+  "testing": [
+    "Open the app in light theme: the home page's title, buttons and icons have the same colours as before.",
+    "Tap Settings: the theme picker has its outline and highlights the picked theme. Switch to dark and back.",
+    "In dark theme, tap Guess Country and answer a flag: the close button, answer panel and Next button are all readable.",
+    "Tap Credits: the back arrow, text and licensing link are readable, and pressing the link shows a ripple.",
+    "Open Debug, then Countries Overview: type in the search field, select the text and clear it. The text, cursor, selection and icons are visible.",
+    "On the debug page and its sub pages, check the buttons, icons and dividers in both themes."
+  ],
+  "demos": [
+    "com.flagtutor.app.uitest.flows.GameFlowTest#answerCorrectlyShowsFlagInfo",
+    "com.flagtutor.app.uitest.flows.GameFlowTest#answerWrongThenRight",
+    "com.flagtutor.app.uitest.flows.GameFlowTest#startAndLeaveGame",
+    "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits"
+  ]
+}

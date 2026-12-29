@@ -1,5 +1,6 @@
 package com.flagtutor.app.ui.feature.credits
 
+import com.flagtutor.app.ui.theme.AppComponentColors
 import com.lukeneedham.common.uitag.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -21,7 +22,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -37,21 +37,21 @@ internal fun CreditsPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Credits") },
+                title = { Text("Credits", color = AppTheme.current.colors.text.primary) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick, modifier = Modifier.testTag(CreditsPageTags.backButton)) {
+                    IconButton(onClick = onBackClick, modifier = Modifier.testTag(CreditsPageTags.backButton), colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                            tint = AppTheme.current.colors.text.primary,
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.topAppBar(),
             )
         },
         containerColor = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -82,10 +82,14 @@ internal fun CreditsPageContent(
                 style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
                 color = AppTheme.current.colors.text.secondary,
             )
-            TextButton(onClick = { onLinkClick(COMMONS_LICENSING_URL) }) {
+            TextButton(
+                onClick = { onLinkClick(COMMONS_LICENSING_URL) },
+                colors = AppComponentColors.textButton(AppTheme.current.colors.accent.background),
+            ) {
                 Text(
                     text = "commons.wikimedia.org/wiki/Commons:Licensing",
                     style = TextStyle(fontFamily = AppTheme.current.typefaces.body, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.25.sp),
+                    color = AppTheme.current.colors.accent.background,
                 )
             }
         }
