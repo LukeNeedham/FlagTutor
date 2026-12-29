@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "test": "CreditsFlowTest.openAndCloseCredits",
+  "demo": "Read the credits",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "durationMs": 7233
+  },
+  "steps": [
+    {
+      "startMs": 502,
+      "endMs": 2387,
+      "kind": "tap",
+      "caption": "Tap: Credits button",
+      "tag": "HomePage.creditsButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.8029,
+        "right": 0.9222,
+        "bottom": 0.8554
+      }
+    },
+    {
+      "startMs": 2387,
+      "endMs": 3950,
+      "kind": "assert",
+      "caption": "See: Country maps credits",
+      "tag": "CreditsPage.mapsHeading",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.1408,
+        "right": 0.3074,
+        "bottom": 0.1613
+      }
+    },
+    {
+      "startMs": 3950,
+      "endMs": 5802,
+      "kind": "tap",
+      "caption": "Tap: Back button",
+      "tag": "CreditsPage.backButton",
+      "bounds": {
+        "left": 0.0204,
+        "top": 0.0667,
+        "right": 0.1176,
+        "bottom": 0.1104
+      }
+    },
+    {
+      "startMs": 5802,
+      "endMs": 7233,
+      "kind": "assert",
+      "caption": "See: Credits button",
+      "tag": "HomePage.creditsButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.8029,
+        "right": 0.9222,
+        "bottom": 0.8554
+      }
+    }
+  ]
+}

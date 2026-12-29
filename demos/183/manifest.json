@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "pr": 183,
+  "commit": "dbe14d6d6c112d41c5e97f9f54cd5b77681282f2",
+  "repo": "LukeNeedham/FlagTutor",
+  "clips": [
+    {
+      "test": "CreditsFlowTest.openAndCloseCredits",
+      "testId": "com.flagtutor.app.uitest.flows.CreditsFlowTest#openAndCloseCredits",
+      "demo": "Read the credits",
+      "file": "CreditsFlowTest.openAndCloseCredits/read-the-credits.mp4",
+      "timeline": "CreditsFlowTest.openAndCloseCredits/read-the-credits.json",
+      "durationSec": 7.23,
+      "steps": 4
+    },
+    {
+      "test": "GameFlowTest.answerCorrectlyShowsFlagInfo",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#answerCorrectlyShowsFlagInfo",
+      "demo": "Answer a flag correctly",
+      "file": "GameFlowTest.answerCorrectlyShowsFlagInfo/answer-a-flag-correctly.mp4",
+      "timeline": "GameFlowTest.answerCorrectlyShowsFlagInfo/answer-a-flag-correctly.json",
+      "durationSec": 16.13,
+      "steps": 9
+    },
+    {
+      "test": "GameFlowTest.answerWrongThenRight",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#answerWrongThenRight",
+      "demo": "Answer wrong, then right",
+      "file": "GameFlowTest.answerWrongThenRight/answer-wrong-then-right.mp4",
+      "timeline": "GameFlowTest.answerWrongThenRight/answer-wrong-then-right.json",
+      "durationSec": 14.23,
+      "steps": 8
+    },
+    {
+      "test": "GameFlowTest.startAndLeaveGame",
+      "testId": "com.flagtutor.app.uitest.flows.GameFlowTest#startAndLeaveGame",
+      "demo": "Start a game and leave it",
+      "file": "GameFlowTest.startAndLeaveGame/start-a-game-and-leave-it.mp4",
+      "timeline": "GameFlowTest.startAndLeaveGame/start-a-game-and-leave-it.json",
+      "durationSec": 7.13,
+      "steps": 4
+    }
+  ]
+}

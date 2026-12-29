@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "test": "GameFlowTest.answerCorrectlyShowsFlagInfo",
+  "demo": "Answer a flag correctly",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "durationMs": 16133
+  },
+  "steps": [
+    {
+      "startMs": 504,
+      "endMs": 2438,
+      "kind": "tap",
+      "caption": "Tap: Guess Country button",
+      "tag": "HomePage.guessCountryButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.6625,
+        "right": 0.9222,
+        "bottom": 0.7238
+      }
+    },
+    {
+      "startMs": 2438,
+      "endMs": 4003,
+      "kind": "assert",
+      "caption": "See: Flag to guess",
+      "tag": "PickCountryNameGamePage.flag",
+      "bounds": {
+        "left": 0.1287,
+        "top": 0.0754,
+        "right": 0.8713,
+        "bottom": 0.3162
+      }
+    },
+    {
+      "startMs": 4003,
+      "endMs": 5870,
+      "kind": "tap",
+      "caption": "Tap: Correct answer option",
+      "tag": "PickCountryNameGamePage.correctOption",
+      "bounds": {
+        "left": 0.5148,
+        "top": 0.6633,
+        "right": 0.9417,
+        "bottom": 0.9563
+      }
+    },
+    {
+      "startMs": 5870,
+      "endMs": 7437,
+      "kind": "assert",
+      "caption": "See: Country name",
+      "tag": "PickCountryNameGamePage.answerName",
+      "bounds": {
+        "left": 0.1074,
+        "top": 0.3742,
+        "right": 0.6389,
+        "bottom": 0.4154
+      }
+    },
+    {
+      "startMs": 7437,
+      "endMs": 9003,
+      "kind": "assert",
+      "caption": "See: Flag meaning",
+      "tag": "PickCountryNameGamePage.answerMeaning",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.455,
+        "right": 0.9417,
+        "bottom": 0.8333
+      }
+    },
+    {
+      "startMs": 9003,
+      "endMs": 11127,
+      "kind": "tap",
+      "caption": "Tap: Map page dot",
+      "tag": "PickCountryNameGamePage.answerPageDot.2",
+      "bounds": {
+        "left": 0.5,
+        "top": 0.8333,
+        "right": 0.5685,
+        "bottom": 0.8642
+      }
+    },
+    {
+      "startMs": 11127,
+      "endMs": 12687,
+      "kind": "assert",
+      "caption": "See: Country map",
+      "tag": "PickCountryNameGamePage.answerMap",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.455,
+        "right": 0.9417,
+        "bottom": 0.8333
+      }
+    },
+    {
+      "startMs": 12687,
+      "endMs": 14682,
+      "kind": "tap",
+      "caption": "Tap: Meaning page dot",
+      "tag": "PickCountryNameGamePage.answerPageDot.1",
+      "bounds": {
+        "left": 0.4315,
+        "top": 0.8333,
+        "right": 0.5,
+        "bottom": 0.8642
+      }
+    },
+    {
+      "startMs": 14682,
+      "endMs": 16133,
+      "kind": "assert",
+      "caption": "See: Flag meaning",
+      "tag": "PickCountryNameGamePage.answerMeaning",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.455,
+        "right": 0.9417,
+        "bottom": 0.8333
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "test": "GameFlowTest.answerWrongThenRight",
+  "demo": "Answer wrong, then right",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "durationMs": 14233
+  },
+  "steps": [
+    {
+      "startMs": 502,
+      "endMs": 2449,
+      "kind": "tap",
+      "caption": "Tap: Guess Country button",
+      "tag": "HomePage.guessCountryButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.6625,
+        "right": 0.9222,
+        "bottom": 0.7238
+      }
+    },
+    {
+      "startMs": 2449,
+      "endMs": 4015,
+      "kind": "assert",
+      "caption": "See: Flag to guess",
+      "tag": "PickCountryNameGamePage.flag",
+      "bounds": {
+        "left": 0.1287,
+        "top": 0.0754,
+        "right": 0.8713,
+        "bottom": 0.2983
+      }
+    },
+    {
+      "startMs": 4015,
+      "endMs": 5718,
+      "kind": "tap",
+      "caption": "Tap: First wrong answer option",
+      "tag": "PickCountryNameGamePage.wrongOption.1",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.3571,
+        "right": 0.4852,
+        "bottom": 0.65
+      }
+    },
+    {
+      "startMs": 5718,
+      "endMs": 7232,
+      "kind": "note",
+      "caption": "A wrong answer fades away"
+    },
+    {
+      "startMs": 7232,
+      "endMs": 9232,
+      "kind": "tap",
+      "caption": "Tap: Correct answer option",
+      "tag": "PickCountryNameGamePage.correctOption",
+      "bounds": {
+        "left": 0.0583,
+        "top": 0.6633,
+        "right": 0.4852,
+        "bottom": 0.9563
+      }
+    },
+    {
+      "startMs": 9232,
+      "endMs": 10800,
+      "kind": "assert",
+      "caption": "See: Country name",
+      "tag": "PickCountryNameGamePage.answerName",
+      "bounds": {
+        "left": 0.1074,
+        "top": 0.3742,
+        "right": 0.6389,
+        "bottom": 0.4154
+      }
+    },
+    {
+      "startMs": 10800,
+      "endMs": 12827,
+      "kind": "tap",
+      "caption": "Tap: Next button",
+      "tag": "PickCountryNameGamePage.nextButton",
+      "bounds": {
+        "left": 0.0824,
+        "top": 0.8754,
+        "right": 0.9176,
+        "bottom": 0.9454
+      }
+    },
+    {
+      "startMs": 12827,
+      "endMs": 14233,
+      "kind": "assert",
+      "caption": "See: Flag to guess",
+      "tag": "PickCountryNameGamePage.flag",
+      "bounds": {
+        "left": 0.1287,
+        "top": 0.0754,
+        "right": 0.8713,
+        "bottom": 0.2425
+      }
+    }
+  ]
+}

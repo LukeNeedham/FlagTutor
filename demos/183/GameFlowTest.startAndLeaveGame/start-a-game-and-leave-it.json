@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "test": "GameFlowTest.startAndLeaveGame",
+  "demo": "Start a game and leave it",
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "durationMs": 7133
+  },
+  "steps": [
+    {
+      "startMs": 502,
+      "endMs": 2350,
+      "kind": "tap",
+      "caption": "Tap: Guess Country button",
+      "tag": "HomePage.guessCountryButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.6625,
+        "right": 0.9222,
+        "bottom": 0.7238
+      }
+    },
+    {
+      "startMs": 2350,
+      "endMs": 3916,
+      "kind": "assert",
+      "caption": "See: Flag to guess",
+      "tag": "PickCountryNameGamePage.flag",
+      "bounds": {
+        "left": 0.1287,
+        "top": 0.0754,
+        "right": 0.8713,
+        "bottom": 0.2983
+      }
+    },
+    {
+      "startMs": 3916,
+      "endMs": 5703,
+      "kind": "tap",
+      "caption": "Tap: Close button",
+      "tag": "PickCountryNameGamePage.closeButton",
+      "bounds": {
+        "left": 0.0222,
+        "top": 0.0633,
+        "right": 0.1194,
+        "bottom": 0.1071
+      }
+    },
+    {
+      "startMs": 5703,
+      "endMs": 7133,
+      "kind": "assert",
+      "caption": "See: Guess Country button",
+      "tag": "HomePage.guessCountryButton",
+      "bounds": {
+        "left": 0.0778,
+        "top": 0.6625,
+        "right": 0.9222,
+        "bottom": 0.7238
+      }
+    }
+  ]
+}
