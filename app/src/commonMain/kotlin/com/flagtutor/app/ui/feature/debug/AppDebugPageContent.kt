@@ -1,5 +1,7 @@
 package com.flagtutor.app.ui.feature.debug
 
+import androidx.compose.foundation.BorderStroke
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.flagtutor.app.ui.theme.AppTheme
 import androidx.compose.ui.tooling.preview.Preview
@@ -25,7 +27,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -48,21 +49,21 @@ internal fun AppDebugPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Debug") },
+                title = { Text("Debug", color = AppTheme.current.colors.text.primary) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBackClick, colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                            tint = AppTheme.current.colors.text.primary,
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.topAppBar(),
             )
         },
         containerColor = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -86,10 +87,12 @@ private fun DebugLink(icon: ImageVector, label: String, onClick: () -> Unit) {
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().height(56.dp),
         shape = RoundedCornerShape(24.dp),
+        colors = AppComponentColors.outlinedButton(AppTheme.current.colors.text.secondary),
+        border = BorderStroke(1.dp, AppTheme.current.colors.divider),
     ) {
-        Icon(imageVector = icon, contentDescription = null)
+        Icon(imageVector = icon, contentDescription = null, tint = AppTheme.current.colors.text.secondary)
         Spacer(modifier = Modifier.padding(horizontal = 8.dp))
-        Text(label)
+        Text(label, color = AppTheme.current.colors.text.secondary)
     }
 }
 

@@ -24,5 +24,6 @@ internal val DarkColors = AppThemeValues.Colors(
     failed = DarkFailed,
     card = DarkCard,
     divider = DarkDivider,
+    controlBorder = DarkControlBorder,
     logoBackground = DarkLogoBackground,
 )

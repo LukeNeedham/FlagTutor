@@ -1,5 +1,7 @@
 package com.flagtutor.app.ui.component
 
+import androidx.compose.ui.tooling.preview.Preview
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -8,7 +10,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -39,29 +40,32 @@ fun ComposeSearchField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(placeholder) },
-        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+        placeholder = { Text(placeholder, color = AppTheme.current.colors.text.secondary) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = AppTheme.current.colors.text.secondary) },
         trailingIcon = {
             if (value.isNotEmpty()) {
-                IconButton(onClick = { onValueChange("") }) {
-                    Icon(Icons.Filled.Close, contentDescription = "Clear search")
+                IconButton(
+                    onClick = { onValueChange("") },
+                    colors = AppComponentColors.iconButton(AppTheme.current.colors.text.secondary),
+                ) {
+                    Icon(Icons.Filled.Close, contentDescription = "Clear search", tint = AppTheme.current.colors.text.secondary)
                 }
             }
         },
         singleLine = true,
         shape = RoundedCornerShape(24.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedTextColor = AppTheme.current.colors.text.primary,
-            unfocusedTextColor = AppTheme.current.colors.text.primary,
-            focusedBorderColor = AppTheme.current.colors.accent.background,
-            unfocusedBorderColor = AppTheme.current.colors.divider,
-            focusedLeadingIconColor = AppTheme.current.colors.text.secondary,
-            unfocusedLeadingIconColor = AppTheme.current.colors.text.secondary,
-            focusedTrailingIconColor = AppTheme.current.colors.text.secondary,
-            unfocusedTrailingIconColor = AppTheme.current.colors.text.secondary,
-            focusedPlaceholderColor = AppTheme.current.colors.text.secondary,
-            unfocusedPlaceholderColor = AppTheme.current.colors.text.secondary,
-            cursorColor = AppTheme.current.colors.accent.background,
-        ),
+        colors = AppComponentColors.textField(),
     )
+}
+
+@Preview
+@Composable
+private fun Preview() {
+    AppTheme { ComposeSearchField(value = "", onValueChange = {}, placeholder = "Search countries") }
+}
+
+@Preview
+@Composable
+private fun PreviewFilled() {
+    AppTheme { ComposeSearchField(value = "France", onValueChange = {}, placeholder = "Search countries") }
 }

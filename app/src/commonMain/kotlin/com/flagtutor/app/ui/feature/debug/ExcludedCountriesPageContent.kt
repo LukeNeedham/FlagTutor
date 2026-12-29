@@ -1,5 +1,7 @@
 package com.flagtutor.app.ui.feature.debug
 
+import androidx.compose.ui.graphics.Color
+import com.flagtutor.app.ui.theme.AppComponentColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -34,7 +36,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,21 +55,21 @@ internal fun ExcludedCountriesPageContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Excluded Countries") },
+                title = { Text("Excluded Countries", color = AppTheme.current.colors.text.primary) },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = onBackClick, colors = AppComponentColors.iconButton(AppTheme.current.colors.text.primary)) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Back",
+                            tint = AppTheme.current.colors.text.primary,
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = AppTheme.current.colors.background,
-                ),
+                colors = AppComponentColors.topAppBar(),
             )
         },
         containerColor = AppTheme.current.colors.background,
+        contentColor = AppTheme.current.colors.text.primary,
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when {
@@ -78,7 +79,7 @@ internal fun ExcludedCountriesPageContent(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
-                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background)
+                        CircularProgressIndicator(color = AppTheme.current.colors.accent.background, trackColor = Color.Transparent)
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(
                             text = "Loading countries…",
@@ -107,10 +108,14 @@ internal fun ExcludedCountriesPageContent(
                             color = AppTheme.current.colors.text.secondary,
                         )
                         Spacer(modifier = Modifier.height(24.dp))
-                        Button(onClick = onRetry, shape = RoundedCornerShape(24.dp)) {
-                            Icon(imageVector = Icons.Filled.Refresh, contentDescription = null)
+                        Button(
+                            onClick = onRetry,
+                            shape = RoundedCornerShape(24.dp),
+                            colors = AppComponentColors.button(),
+                        ) {
+                            Icon(imageVector = Icons.Filled.Refresh, contentDescription = null, tint = AppTheme.current.colors.accent.text)
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Retry")
+                            Text("Retry", color = AppTheme.current.colors.accent.text)
                         }
                     }
                 }
@@ -161,6 +166,7 @@ private fun ExcludedCountryRow(excluded: ExcludedCountry, onMoreInfo: (String) -
                 IconButton(
                     onClick = { onMoreInfo(country.flagWikipediaUrl) },
                     modifier = Modifier.size(32.dp),
+                    colors = AppComponentColors.iconButton(AppTheme.current.colors.accent.background),
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Info,
